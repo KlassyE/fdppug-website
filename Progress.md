@@ -1,0 +1,18 @@
+# Progress
+
+## Status: complete and ready for review
+
+- [x] Audited the existing Wix site (pages, palette, logo, imagery, content gaps)
+- [x] Preserved authentic logo and brand banner; optimised derivatives
+- [x] Built React 18 + TypeScript + Vite + Tailwind architecture
+- [x] Implemented design system (navy, light-blue accent, logo blue; IBM Plex Sans only)
+- [x] Built Home, About, People, Membership, Events, Event detail, Knowledge, News, News detail, Community, Contact, Privacy, 404
+- [x] Migrated content into typed data files
+- [x] Implemented accessible navigation, filters, search, accordions, lightbox-free galleries and mailto forms
+- [x] Added SEO metadata, JSON-LD, sitemap, robots and SPA fallbacks
+- [x] Verified TypeScript, ESLint and production build
+- [x] Reviewed desktop (1440px) and mobile (390px) layouts
+
+## Before launch
+
+Confirm the items listed in `README.md` under "Content and brand notes" with the FDPPUG Secretariat, especially logo wording (the supplied logo reads FDPPU), founding-member biographies, venue addresses, membership fees, verified social accounts and legal review of the privacy notice.
