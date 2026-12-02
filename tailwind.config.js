@@ -1,4 +1,4 @@
-/** @type {import('tailwindcss').Config} */
+﻿/** @type {import('tailwindcss').Config} */
 export default {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
@@ -45,7 +45,7 @@ export default {
           "100%": { transform: "translateX(-50%)" },
         },
       },
-      animation: { "fade-up": "fade-up 0.7s cubic-bezier(0.22,1,0.36,1) both" },
+      animation: { "fade-up": "fade-up 0.7s cubic-bezier(0.22,1,0.36,1) both", marquee: "marquee 42s linear infinite" },
     },
   },
   plugins: [],

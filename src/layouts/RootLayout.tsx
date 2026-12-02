@@ -1,6 +1,7 @@
-import { Outlet } from "react-router-dom";
+﻿import { Outlet } from "react-router-dom";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { CookieBanner } from "@/components/layout/CookieBanner";
 import { ScrollToTop } from "@/components/layout/ScrollToTop";
 import { BackToTop } from "@/components/ui/BackToTop";
 
@@ -16,6 +17,7 @@ export function RootLayout() {
         <Outlet />
       </main>
       <Footer />
+      <CookieBanner />
       <BackToTop />
     </div>
   );

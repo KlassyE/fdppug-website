@@ -1,60 +1,62 @@
+﻿import { Link } from "react-router-dom";
 import { PageHero } from "@/components/ui/PageHero";
 import { Seo } from "@/components/seo/Seo";
 import { site } from "@/data/site";
 
 const sections = [
   {
-    title: "Scope",
+    title: "Who we are",
     body: [
-      "This notice explains how the Forum for Data Protection Practitioners Uganda (FDPPUG) handles information in connection with this website and correspondence sent to the Secretariat.",
-      "It does not describe the internal data processing of FDPPUG member organisations, which are responsible for their own privacy notices.",
+      "The Forum for Data Protection Practitioners Uganda (FDPPUG) is committed to protecting your privacy. This notice explains how we collect, use, store and protect your personal data when you visit our website, apply for membership, or interact with us.",
+      "FDPPUG is a membership association for data protection and privacy practitioners in Uganda, registered at URSB as a company limited by guarantee. For the purposes of the Data Protection and Privacy Act, Cap 97, FDPPUG is the data controller for the personal data described in this notice and registered with the Personal Data Protection Office.",
     ],
   },
   {
-    title: "What this website does not do",
+    title: "What personal data we collect",
     body: [
-      "This website does not create accounts, store form submissions, set advertising cookies, run analytics or tracking scripts, or build profiles of visitors.",
-      "It does not ask you for payment details or identity documents.",
+      "Identity and contact data: name, email, phone, postal address. Professional data: CV, qualifications, certifications, employer, job title. Membership data: application details, motivation statement, payment records, membership status. Corporate data: company profile, resolution, nominated representative details. Website data: IP address, browser type, pages visited and cookie data, as described in the Cookie Notice. Communications: messages sent through our contact form or by email.",
     ],
   },
   {
-    title: "Forms and email",
+    title: "Why we collect it and our lawful basis",
     body: [
-      "The membership and contact forms on this website do not submit data to a server. When you complete a form, your browser prepares an email addressed to the Secretariat and opens your own email application. You decide whether to send it.",
-      "If you send an email, the Secretariat receives your email address and the information you choose to include. That information is used to respond to your enquiry or process your membership application, and for Forum communications where you have asked for them.",
+      "To assess membership applications and administer membership (performance of a contract); to communicate with members about events, training and resources (performance of a contract or legitimate interest); to publish institutional recognition (consent); to respond to enquiries (legitimate interest); to comply with legal and regulatory obligations (legal obligation); to improve our website and services (legitimate interest).",
     ],
   },
   {
-    title: "Lawful basis and purpose",
+    title: "Who we share data with",
     body: [
-      "The Secretariat processes correspondence on the basis of your consent when you send it, and for its legitimate interests in administering the Forum, responding to enquiries and communicating with members and practitioners.",
-      "Personal data is not sold, rented or shared for third-party marketing.",
+      "We do not sell personal data. We may share data with service providers who support our operations, such as website hosting, payment processing, email delivery and member group platforms, under appropriate safeguards; partners and regulators where necessary and lawful; and authorities where required by law.",
     ],
   },
   {
-    title: "Retention",
+    title: "International transfers",
     body: [
-      "Correspondence and membership information are kept only for as long as needed for the purpose for which they were provided, or as required by applicable law. You may ask for your information to be deleted where there is no continuing obligation to retain it.",
+      "Where personal data is transferred outside Uganda, we will ensure appropriate safeguards are in place in accordance with the Data Protection and Privacy Act, Cap 97 and consent from the data subject.",
+    ],
+  },
+  {
+    title: "How long we keep data",
+    body: [
+      "We retain personal data only as long as necessary for the purposes above, and in accordance with our retention schedule. Membership records are retained for five years after membership ends.",
     ],
   },
   {
     title: "Your rights",
     body: [
-      "Under the Data Protection and Privacy Act, Cap. 97, you may have rights to be informed, to access your personal data, to request correction or deletion, to object to processing, and to complain to the Personal Data Protection Office.",
-      "To exercise a right, write to the Secretariat at the address below. You may also contact the Personal Data Protection Office, Uganda's data protection regulator.",
+      "Under the Data Protection and Privacy Act, Cap 97, you have the right to access your personal data; correct inaccurate data; request deletion where applicable; object to or restrict processing; withdraw consent where processing is based on consent; and lodge a complaint with the Personal Data Protection Office. To exercise these rights, contact us at privacy@fdppug.org.",
     ],
   },
   {
-    title: "Security and external links",
+    title: "Security",
     body: [
-      "The Secretariat takes reasonable steps to protect information sent to it. Email is not a perfectly secure medium, so please do not send sensitive personal data or confidential documents in an initial email.",
-      "This website links to external websites, including those of public institutions. Those websites have their own privacy practices, which FDPPUG does not control.",
+      "We implement appropriate technical and organisational measures to protect personal data against unauthorised access, loss or misuse.",
     ],
   },
   {
-    title: "Changes",
+    title: "Changes to this notice",
     body: [
-      "This notice is reviewed as the Forum's practices develop. The current version applies from the date shown on this page.",
+      "We may update this notice from time to time. The latest version will always be available on this page.",
     ],
   },
 ];
@@ -63,62 +65,62 @@ export function Privacy() {
   return (
     <>
       <Seo
-        title="Privacy notice — FDPPUG"
-        description="How FDPPUG handles information in connection with this website and correspondence with the Secretariat."
+        title="Privacy Notice - FDPPUG"
+        description="How FDPPUG collects, uses, stores and protects personal data when you visit this website, apply for membership or contact the Secretariat."
         path="/privacy"
       />
       <PageHero
-        eyebrow="Privacy notice"
-        title="How this website and the Secretariat handle information."
-        intro="A plain account of what this site does, what it does not do, and how to exercise your rights."
+        eyebrow="Privacy Notice"
+        title="How we handle personal data."
+        intro="This notice explains how FDPPUG collects, uses, stores and protects your personal data."
+        trail="Privacy Notice"
       />
 
-      <section className="bg-paper py-16 md:py-20">
-        <div className="container-page max-w-3xl">
-          <p className="text-[12px] text-muted">Last updated: December 2026</p>
+      <section className="bg-white py-14 md:py-20">
+        <div className="container-page max-w-4xl">
+          <p className="text-[12.5px] text-muted">Last updated: 1 December 2026</p>
 
-          <div className="mt-10 space-y-10">
+          <div className="mt-9 space-y-9">
             {sections.map((section) => (
               <div key={section.title} className="border-t border-line pt-6">
-                <div>
-                  <h2 className="font-display text-[26px] text-ink">{section.title}</h2>
-                </div>
-                <div className="mt-3 space-y-3 pl-0 text-[15px] leading-[1.75] text-muted">
+                <h2 className="font-display text-[24px] leading-snug text-ink sm:text-[26px]">{section.title}</h2>
+                <div className="mt-3 space-y-3 text-[15px] leading-[1.8] text-muted">
                   {section.body.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                 </div>
               </div>
             ))}
+
+            <div className="border-t border-line pt-6">
+              <h2 className="font-display text-[24px] leading-snug text-ink sm:text-[26px]">Contact us</h2>
+              <p className="mt-3 text-[15px] leading-[1.8] text-muted">
+                Forum for Data Protection Practitioners Uganda, {site.address.line1}, {site.address.line2},{" "}
+                {site.address.city}.
+              </p>
+              <p className="mt-2 text-[15px] leading-[1.8] text-muted">
+                Email:{" "}
+                <a href={`mailto:${site.email}`} className="text-brand underline decoration-line underline-offset-4 hover:decoration-brand">
+                  {site.email}
+                </a>
+                . Business hours: {site.hours}.
+              </p>
+            </div>
           </div>
 
-          <div className="mt-12 border border-line bg-white p-7">
-            <p className="eyebrow">Contact</p>
-            <p className="mt-3 text-[15px] leading-relaxed text-muted">
-              Questions about this notice, or requests relating to your personal data, may be sent to the Secretariat:
-            </p>
-            <a href={`mailto:${site.email}`} className="mt-3 inline-block font-display text-[24px] text-ink hover:text-brand">
-              {site.email}
+          <div className="mt-10 flex flex-wrap gap-4 border-t border-line pt-6 text-[13px]">
+            <Link to="/cookies" className="text-brand underline decoration-line underline-offset-4 hover:decoration-brand">
+              Read the Cookie Notice
+            </Link>
+            <a
+              href="https://pdpo.go.ug/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-brand underline decoration-line underline-offset-4 hover:decoration-brand"
+            >
+              Personal Data Protection Office
             </a>
-            <p className="mt-4 text-[13px] leading-relaxed text-muted">
-              You may also contact the{" "}
-              <a
-                href="https://pdpo.go.ug/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-brand underline decoration-line underline-offset-4 hover:decoration-brand"
-              >
-                Personal Data Protection Office
-              </a>
-              , Uganda&apos;s data protection regulator.
-            </p>
           </div>
-
-          <p className="mt-8 text-[12px] leading-relaxed text-muted">
-            This notice describes the Forum&apos;s current public-facing practice. It is not legal advice and does not
-            constitute a certification of compliance by any organisation. FDPPUG reviews its practices with the
-            Secretariat as the Forum develops.
-          </p>
         </div>
       </section>
     </>

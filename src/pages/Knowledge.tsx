@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+﻿import { useMemo, useState } from "react";
 import { ArrowUpRight, ExternalLink, Search, X } from "lucide-react";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -32,12 +32,12 @@ export function Knowledge() {
   return (
     <>
       <Seo
-        title="Knowledge Hub — FDPPUG"
+        title="Reference Library - FDPPUG"
         description="Ugandan data protection legislation, regulatory guidance, compliance registers, policy and research, curated by FDPPUG."
         path="/knowledge"
       />
       <PageHero
-        eyebrow="Knowledge Hub"
+        eyebrow="Reference Library"
         title="Reference material, kept close."
         intro="A working library of primary and authoritative sources for data protection practice in Uganda. Every entry links to the institution that publishes it."
       >
@@ -69,7 +69,7 @@ export function Knowledge() {
                     type="search"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
-                    placeholder="Search titles, publishers, topics…"
+                    placeholder="Search titles, publishers, topicsâ€¦"
                     className="w-full border border-line bg-white py-3 pl-11 pr-10 text-[14px] text-ink outline-none transition placeholder:text-muted/60 focus:border-ink/40 focus:ring-2 focus:ring-accent/30"
                   />
                   {query ? (
@@ -188,7 +188,7 @@ export function Knowledge() {
                     material they are authorised to share are invited to get in touch.
                   </p>
                   <a
-                    href={`mailto:${site.email}?subject=${encodeURIComponent("Knowledge Hub contribution")}`}
+                    href={`mailto:${site.email}?subject=${encodeURIComponent("Reference library contribution")}`}
                     className="btn-outline mt-5 w-full"
                   >
                     Offer a resource
@@ -209,7 +209,7 @@ export function Knowledge() {
         <div className="container-page">
           <SectionHeading eyebrow="A note on sources" title="Primary over secondary." className="max-w-2xl" />
           <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-muted">
-            Where possible, the Knowledge Hub links to the original statute, the responsible regulator or the
+            Where possible, the Reference library links to the original statute, the responsible regulator or the
             publishing institution rather than to summaries. This is deliberate: practitioners should reason from the
             source.
           </p>

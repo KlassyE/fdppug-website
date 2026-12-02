@@ -1,83 +1,171 @@
-import { useEffect, useRef, useState } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Check, Copy, Mail, ArrowUpRight } from "lucide-react";
+import { ArrowRight, Check, Copy, Mail } from "lucide-react";
 import { site } from "@/data/site";
 
-
-const interestOptions = [
-  "Compliance",
-  "Litigation",
-  "Policy",
-  "Cybersecurity",
-  "Health data",
-  "Financial services",
-  "Artificial intelligence",
-  "Training",
+const sectors = [
+  "Legal",
+  "IT & Security",
+  "Academia",
+  "Public Service",
+  "Civil Society",
+  "Financial Services",
+  "Health",
+  "Telecoms",
+  "Other",
 ];
 
-const schema = z.object({
-  fullName: z.string().min(2, "Please enter your full name."),
-  email: z.string().email("Enter a valid email address."),
-  phone: z.string().optional(),
-  organisation: z.string().min(2, "Please enter your organisation or employer."),
-  role: z.string().min(2, "Please enter your job title or role."),
-  category: z.enum(["Individual professional", "Legal counsel", "Corporate representative", "Academic or student"], {
-    errorMap: () => ({ message: "Select the category that best fits you." }),
-  }),
-  interests: z.array(z.string()).optional(),
-  motivation: z.string().min(20, "Please write at least a couple of sentences."),
-  consent: z.literal(true, { errorMap: () => ({ message: "Please confirm your consent to continue." }) }),
-});
+const experienceOptions = ["Under 2 years", "2-5 years", "5-10 years", "10+ years"];
+
+const wordCount = (value: string) => value.trim().split(/\s+/).filter(Boolean).length;
+
+const schema = z
+  .object({
+    tier: z.enum(["individual", "corporate"], { errorMap: () => ({ message: "Choose a membership tier." }) }),
+    name: z.string().min(2, "Please enter the applicant or organisation name."),
+    email: z.string().email("Enter a valid email address."),
+    phone: z.string().min(7, "Please enter a phone number."),
+    address: z.string().optional(),
+    heard: z.string().min(1, "Please tell us how you heard about FDPPUG."),
+    jobTitle: z.string().optional(),
+    employer: z.string().optional(),
+    individualSector: z.string().optional(),
+    experience: z.string().optional(),
+    motivation: z.string().optional(),
+    companyProfile: z.string().optional(),
+    repName: z.string().optional(),
+    repTitle: z.string().optional(),
+    repEmail: z.string().optional(),
+    repPhone: z.string().optional(),
+    staffSeats: z.string().optional(),
+    corporateSector: z.string().optional(),
+    confirmAccurate: z.literal(true, { errorMap: () => ({ message: "Please confirm the information is accurate." }) }),
+    confirmCode: z.literal(true, { errorMap: () => ({ message: "Please confirm you agree to the Code of Conduct." }) }),
+    consentPrivacy: z.literal(true, { errorMap: () => ({ message: "Please consent to the processing described in the Privacy Notice." }) }),
+    consentComms: z.boolean().optional(),
+  })
+  .superRefine((data, ctx) => {
+    if (data.tier === "individual") {
+      if (!data.jobTitle?.trim()) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["jobTitle"], message: "Please enter your job title." });
+      if (!data.employer?.trim()) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["employer"], message: "Please enter your employer, or 'Independent'." });
+      if (!data.individualSector) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["individualSector"], message: "Please choose your sector." });
+      if (!data.experience) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["experience"], message: "Please choose your experience." });
+      if (wordCount(data.motivation ?? "") < 150) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["motivation"], message: "Please write at least 150 words." });
+      }
+    }
+    if (data.tier === "corporate") {
+      if (!data.companyProfile?.trim()) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["companyProfile"], message: "Please give a short company profile." });
+      if (!data.repName?.trim()) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["repName"], message: "Please name the nominated representative." });
+      if (!data.repTitle?.trim()) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["repTitle"], message: "Please give the representative's job title." });
+      if (!data.repEmail || !/^\S+@\S+\.\S+$/.test(data.repEmail)) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["repEmail"], message: "Enter a valid email for the representative." });
+      }
+      if (!data.repPhone?.trim()) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["repPhone"], message: "Please give the representative's phone number." });
+      if (!data.staffSeats?.trim()) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["staffSeats"], message: "Please list the four staff members and their work emails." });
+      if (!data.corporateSector) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["corporateSector"], message: "Please choose your sector." });
+    }
+  });
 
 type FormValues = z.infer<typeof schema>;
 
 function buildBody(values: FormValues): string {
-  return [
-    `Full name: ${values.fullName}`,
+  const tierName = values.tier === "individual" ? "Individual (UGX 200,000 per year)" : "Corporate (UGX 1,000,000 per year, four staff seats)";
+  const lines = [
+    "FDPPUG MEMBERSHIP APPLICATION",
+    "",
+    `Membership tier: ${tierName}`,
+    "",
+    "SECTION A - APPLICANT DETAILS",
+    `Name: ${values.name}`,
     `Email: ${values.email}`,
-    `Phone: ${values.phone || "Not provided"}`,
-    `Organisation / employer: ${values.organisation}`,
-    `Job title / role: ${values.role}`,
-    `Membership category: ${values.category}`,
-    `Areas of interest: ${values.interests?.length ? values.interests.join(", ") : "Not specified"}`,
+    `Phone: ${values.phone}`,
+    `Physical address: ${values.address || "Not provided"}`,
+    `How they heard about FDPPUG: ${values.heard}`,
     "",
-    "Interest in joining:",
-    values.motivation,
+  ];
+
+  if (values.tier === "individual") {
+    lines.push(
+      "SECTION B - INDIVIDUAL APPLICANT",
+      `Job title: ${values.jobTitle}`,
+      `Employer / organisation: ${values.employer}`,
+      `Sector: ${values.individualSector}`,
+      `Years of experience: ${values.experience}`,
+      "",
+      "Motivation statement:",
+      values.motivation ?? "",
+      "",
+    );
+  } else {
+    lines.push(
+      "SECTION C - CORPORATE APPLICANT",
+      `Company profile: ${values.companyProfile}`,
+      `Sector: ${values.corporateSector}`,
+      `Nominated representative: ${values.repName}`,
+      `Representative job title: ${values.repTitle}`,
+      `Representative email: ${values.repEmail}`,
+      `Representative phone: ${values.repPhone}`,
+      "",
+      "Staff seats:",
+      values.staffSeats ?? "",
+      "",
+    );
+  }
+
+  lines.push(
+    "DOCUMENTS TO ATTACH",
+    values.tier === "individual"
+      ? "- CV (PDF or Word)\n- Certificates of data protection training or accreditations, if any"
+      : "- Company profile\n- Board or management resolution permitting the application",
     "",
-    "---",
-    "Submitted through the FDPPUG membership page.",
-    "The applicant consents to FDPPUG processing these details for membership administration and Forum communications in accordance with the Data Protection and Privacy Act, Cap. 97.",
-  ].join("\n");
+    "DECLARATIONS",
+    "- I confirm the information provided is accurate.",
+    "- I have read and agree to the FDPPUG Code of Conduct.",
+    "- I consent to FDPPUG processing my personal data as described in the Privacy Notice.",
+    `- Communications consent: ${values.consentComms ? "Yes, send events, training and the quarterly Regulatory Digest" : "No"}`,
+    "",
+    "Submitted through the FDPPUG membership page. The applicant understands that this website does not store the application; it is sent from their own email account.",
+  );
+
+  return lines.join("\n");
 }
 
-export function MembershipForm() {
+interface MembershipFormProps {
+  defaultTier?: "individual" | "corporate";
+}
+
+export function MembershipForm({ defaultTier = "individual" }: MembershipFormProps) {
   const [prepared, setPrepared] = useState<{ subject: string; body: string } | null>(null);
   const [copied, setCopied] = useState(false);
   const statusRef = useRef<HTMLDivElement>(null);
+
+  const {
+    register,
+    handleSubmit,
+    watch,
+    formState: { errors },
+  } = useForm<FormValues>({
+    resolver: zodResolver(schema),
+    defaultValues: { tier: defaultTier, consentComms: true },
+  });
+
+  const tier = watch("tier");
+  const motivation = watch("motivation") ?? "";
 
   useEffect(() => {
     if (prepared) statusRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
   }, [prepared]);
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm<FormValues>({
-    resolver: zodResolver(schema),
-    defaultValues: { interests: [] },
-  });
-
   const onSubmit = (values: FormValues) => {
-    const subject = `Membership application - ${values.fullName}`;
+    const subject = `Membership application - ${values.tier === "individual" ? "Individual" : "Corporate"} - ${values.name}`;
     const body = buildBody(values);
     setPrepared({ subject, body });
     setCopied(false);
-    const href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    window.location.href = href;
+    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   const copy = async () => {
@@ -91,23 +179,34 @@ export function MembershipForm() {
     }
   };
 
+  const field =
+    "mt-1.5 w-full border border-line bg-white px-3.5 py-2.5 text-[14px] text-ink outline-none transition placeholder:text-muted/50 focus:border-brand focus:ring-2 focus:ring-accent";
+  const label = "block text-[12.5px] font-medium text-ink";
+  const error = "mt-1.5 text-[12px] text-red-700";
+  const groupTitle = "text-[16px] font-medium text-ink";
+
   if (prepared) {
     return (
-      <div ref={statusRef} className="scroll-mt-28 border border-line bg-white p-7 sm:p-9">
-        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent text-navy">
+      <div ref={statusRef} className="scroll-mt-28 border border-line bg-white p-6 sm:p-8">
+        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent-soft text-brand">
           <Check className="h-5 w-5" aria-hidden="true" />
         </span>
-        <h3 className="mt-5 font-display text-3xl text-ink">Your application email is ready.</h3>
-        <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted">
+        <h3 className="mt-5 font-display text-[26px] text-ink">Your application email is ready.</h3>
+        <p className="mt-3 max-w-xl text-[14.5px] leading-relaxed text-muted">
           Your email application should have opened, addressed to <strong className="font-semibold text-ink">{site.email}</strong>.
-          Please review it and press send. This website does not store your information; the email is sent from your
-          own email account.
+          Attach the documents listed in the email, review it, and press send. Once sent, the Membership Director will
+          review your application and the Secretariat will respond within five business days.
         </p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <a
-            href={`mailto:${site.email}?subject=${encodeURIComponent(prepared.subject)}&body=${encodeURIComponent(prepared.body)}`}
-            className="btn-navy"
-          >
+        <div className="mt-5 rounded-sm bg-mist p-4 text-[13px] leading-relaxed text-muted">
+          <p className="font-medium text-ink">Next steps</p>
+          <ol className="mt-2 list-decimal space-y-1 pl-5">
+            <li>You receive an email confirming receipt of your application.</li>
+            <li>Once approved, you receive payment instructions for the annual fee.</li>
+            <li>On receipt of payment, your membership certificate is issued and you are added to the member channel.</li>
+          </ol>
+        </div>
+        <div className="mt-5 flex flex-wrap gap-3">
+          <a href={`mailto:${site.email}?subject=${encodeURIComponent(prepared.subject)}&body=${encodeURIComponent(prepared.body)}`} className="btn-navy">
             <Mail className="h-4 w-4" aria-hidden="true" />
             Open the email again
           </a>
@@ -116,128 +215,223 @@ export function MembershipForm() {
             {copied ? "Copied" : "Copy the application"}
           </button>
         </div>
-        <p className="mt-6 text-[12px] leading-relaxed text-muted">
-          If your email application did not open, copy the application and send it to{" "}
-          <a href={`mailto:${site.email}`} className="underline decoration-line underline-offset-2 hover:text-ink">
-            {site.email}
-          </a>
-          . The Secretariat reviews applications on a rolling basis.
-        </p>
       </div>
     );
   }
 
-  const fieldClass =
-    "mt-2 w-full border border-line bg-white px-4 py-3 text-[14.5px] text-ink outline-none transition placeholder:text-muted/50 focus:border-ink/40 focus:ring-2 focus:ring-accent/30";
-  const labelClass = "block text-[12px] text-muted";
-
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="border border-line bg-white p-6 sm:p-9">
-      <div className="grid gap-6 sm:grid-cols-2">
-        <div className="sm:col-span-2">
-          <label htmlFor="fullName" className={labelClass}>
-            Full name <span className="text-accent-deep">*</span>
-          </label>
-          <input id="fullName" autoComplete="name" className={fieldClass} {...register("fullName")} aria-invalid={!!errors.fullName} />
-          {errors.fullName ? <p className="mt-1.5 text-[12px] text-red-700">{errors.fullName.message}</p> : null}
-        </div>
-
-        <div>
-          <label htmlFor="email" className={labelClass}>
-            Email address <span className="text-accent-deep">*</span>
-          </label>
-          <input id="email" type="email" autoComplete="email" className={fieldClass} {...register("email")} aria-invalid={!!errors.email} />
-          {errors.email ? <p className="mt-1.5 text-[12px] text-red-700">{errors.email.message}</p> : null}
-        </div>
-
-        <div>
-          <label htmlFor="phone" className={labelClass}>
-            Phone / WhatsApp
-          </label>
-          <input id="phone" type="tel" autoComplete="tel" className={fieldClass} {...register("phone")} />
-        </div>
-
-        <div>
-          <label htmlFor="organisation" className={labelClass}>
-            Organisation / employer <span className="text-accent-deep">*</span>
-          </label>
-          <input id="organisation" autoComplete="organization" className={fieldClass} {...register("organisation")} aria-invalid={!!errors.organisation} />
-          {errors.organisation ? <p className="mt-1.5 text-[12px] text-red-700">{errors.organisation.message}</p> : null}
-        </div>
-
-        <div>
-          <label htmlFor="role" className={labelClass}>
-            Job title / role <span className="text-accent-deep">*</span>
-          </label>
-          <input id="role" autoComplete="organization-title" className={fieldClass} {...register("role")} aria-invalid={!!errors.role} />
-          {errors.role ? <p className="mt-1.5 text-[12px] text-red-700">{errors.role.message}</p> : null}
-        </div>
-
-        <div className="sm:col-span-2">
-          <label htmlFor="category" className={labelClass}>
-            Membership category <span className="text-accent-deep">*</span>
-          </label>
-          <select id="category" className={fieldClass} {...register("category")} aria-invalid={!!errors.category}>
-            <option value="">Select a category</option>
-            <option>Individual professional</option>
-            <option>Legal counsel</option>
-            <option>Corporate representative</option>
-            <option>Academic or student</option>
-          </select>
-          {errors.category ? <p className="mt-1.5 text-[12px] text-red-700">{errors.category.message}</p> : null}
-        </div>
-      </div>
-
-      <fieldset className="mt-7">
-        <legend className={labelClass}>Areas of interest</legend>
-        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
-          {interestOptions.map((interest) => (
-            <label key={interest} className="flex cursor-pointer items-center gap-2 border border-line px-3 py-2 text-[12.5px] text-ink/75 transition hover:border-ink/30">
-              <input type="checkbox" value={interest} className="h-3.5 w-3.5 accent-[#0A1F44]" {...register("interests")} />
-              {interest}
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="border border-line bg-white p-5 sm:p-8">
+      <fieldset>
+        <legend className={groupTitle}>Membership tier</legend>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          {[
+            { id: "individual", title: "Individual", fee: "UGX 200,000 per year" },
+            { id: "corporate", title: "Corporate", fee: "UGX 1,000,000 per year, four staff seats" },
+          ].map((option) => (
+            <label
+              key={option.id}
+              className="flex cursor-pointer items-start gap-3 border border-line p-4 transition hover:border-brand/50 has-[:checked]:border-brand has-[:checked]:bg-accent-soft"
+            >
+              <input type="radio" value={option.id} className="mt-0.5 h-4 w-4 accent-[#0f609f]" {...register("tier")} />
+              <span>
+                <span className="block text-[14px] font-medium text-ink">{option.title}</span>
+                <span className="mt-0.5 block text-[12px] leading-relaxed text-muted">{option.fee}</span>
+              </span>
             </label>
           ))}
         </div>
       </fieldset>
 
-      <div className="mt-7">
-        <label htmlFor="motivation" className={labelClass}>
-          Interest in joining <span className="text-accent-deep">*</span>
-        </label>
-        <textarea
-          id="motivation"
-          rows={5}
-          className={fieldClass}
-          placeholder="Tell us briefly about your professional background and what you hope to contribute to, and gain from, the Forum."
-          {...register("motivation")}
-          aria-invalid={!!errors.motivation}
-        />
-        {errors.motivation ? <p className="mt-1.5 text-[12px] text-red-700">{errors.motivation.message}</p> : null}
+      <div className="mt-8 border-t border-line pt-6">
+        <h3 className={groupTitle}>Applicant details</h3>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <div className="sm:col-span-2">
+            <label htmlFor="m-name" className={label}>
+              {tier === "individual" ? "Full name" : "Organisation name"} <span className="text-brand">*</span>
+            </label>
+            <input id="m-name" autoComplete="name" className={field} {...register("name")} aria-invalid={!!errors.name} />
+            {errors.name ? <p className={error}>{errors.name.message}</p> : null}
+          </div>
+          <div>
+            <label htmlFor="m-email" className={label}>Email address <span className="text-brand">*</span></label>
+            <input id="m-email" type="email" autoComplete="email" className={field} {...register("email")} aria-invalid={!!errors.email} />
+            {errors.email ? <p className={error}>{errors.email.message}</p> : null}
+          </div>
+          <div>
+            <label htmlFor="m-phone" className={label}>Phone number <span className="text-brand">*</span></label>
+            <input id="m-phone" type="tel" autoComplete="tel" className={field} {...register("phone")} aria-invalid={!!errors.phone} />
+            {errors.phone ? <p className={error}>{errors.phone.message}</p> : null}
+          </div>
+          <div className="sm:col-span-2">
+            <label htmlFor="m-address" className={label}>Physical address</label>
+            <input id="m-address" autoComplete="street-address" className={field} {...register("address")} />
+          </div>
+          <div className="sm:col-span-2">
+            <label htmlFor="m-heard" className={label}>How did you hear about FDPPUG? <span className="text-brand">*</span></label>
+            <select id="m-heard" className={field} {...register("heard")} aria-invalid={!!errors.heard} defaultValue="">
+              <option value="" disabled>Select one</option>
+              <option>LinkedIn</option>
+              <option>X</option>
+              <option>Colleague</option>
+              <option>Event</option>
+              <option>Regulator</option>
+              <option>Other</option>
+            </select>
+            {errors.heard ? <p className={error}>{errors.heard.message}</p> : null}
+          </div>
+        </div>
       </div>
 
-      <div className="mt-7 border-t border-line pt-6">
-        <label htmlFor="consent" className="flex cursor-pointer items-start gap-3 text-[12.5px] leading-relaxed text-muted">
-          <input id="consent" type="checkbox" className="mt-0.5 h-4 w-4 shrink-0 accent-[#0A1F44]" {...register("consent")} aria-invalid={!!errors.consent} />
-          <span>
-            I consent to FDPPUG processing the details I provide for membership administration and Forum
-            communications, in accordance with the Data Protection and Privacy Act, Cap. 97 and the Forum&apos;s{" "}
-            <Link to="/privacy" className="underline decoration-line underline-offset-2 hover:text-ink">
-              privacy notice
-            </Link>
-            . <span className="text-accent-deep">*</span>
-          </span>
-        </label>
-        {errors.consent ? <p className="mt-2 text-[12px] text-red-700">{errors.consent.message}</p> : null}
-      </div>
+      {tier === "individual" ? (
+        <div className="mt-8 border-t border-line pt-6">
+          <h3 className={groupTitle}>Individual applicants</h3>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <div>
+              <label htmlFor="m-job" className={label}>Job title <span className="text-brand">*</span></label>
+              <input id="m-job" autoComplete="organization-title" className={field} {...register("jobTitle")} aria-invalid={!!errors.jobTitle} />
+              {errors.jobTitle ? <p className={error}>{errors.jobTitle.message}</p> : null}
+            </div>
+            <div>
+              <label htmlFor="m-employer" className={label}>Employer or organisation <span className="text-brand">*</span></label>
+              <input id="m-employer" autoComplete="organization" className={field} placeholder="Independent, if self-employed" {...register("employer")} aria-invalid={!!errors.employer} />
+              {errors.employer ? <p className={error}>{errors.employer.message}</p> : null}
+            </div>
+            <div>
+              <label htmlFor="m-sector" className={label}>Sector <span className="text-brand">*</span></label>
+              <select id="m-sector" className={field} {...register("individualSector")} aria-invalid={!!errors.individualSector} defaultValue="">
+                <option value="" disabled>Select a sector</option>
+                {sectors.map((sector) => <option key={sector}>{sector}</option>)}
+              </select>
+              {errors.individualSector ? <p className={error}>{errors.individualSector.message}</p> : null}
+            </div>
+            <div>
+              <label htmlFor="m-experience" className={label}>Years in data protection <span className="text-brand">*</span></label>
+              <select id="m-experience" className={field} {...register("experience")} aria-invalid={!!errors.experience} defaultValue="">
+                <option value="" disabled>Select experience</option>
+                {experienceOptions.map((option) => <option key={option}>{option}</option>)}
+              </select>
+              {errors.experience ? <p className={error}>{errors.experience.message}</p> : null}
+            </div>
+            <div className="sm:col-span-2">
+              <label htmlFor="m-motivation" className={label}>Motivation statement <span className="text-brand">*</span></label>
+              <textarea
+                id="m-motivation"
+                rows={7}
+                className={field}
+                placeholder="Tell us in 150-250 words why you wish to join FDPPUG and what you hope to contribute."
+                {...register("motivation")}
+                aria-invalid={!!errors.motivation}
+              />
+              <div className="mt-1.5 flex items-center justify-between gap-4">
+                {errors.motivation ? <p className="text-[12px] text-red-700">{errors.motivation.message}</p> : <span />}
+                <p className="text-[11.5px] text-muted">{wordCount(motivation)} words</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="mt-8 border-t border-line pt-6">
+          <h3 className={groupTitle}>Corporate applicants</h3>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <div className="sm:col-span-2">
+              <label htmlFor="m-profile" className={label}>Short company profile <span className="text-brand">*</span></label>
+              <textarea id="m-profile" rows={4} className={field} placeholder="What the organisation does, its sector and its data protection function." {...register("companyProfile")} aria-invalid={!!errors.companyProfile} />
+              {errors.companyProfile ? <p className={error}>{errors.companyProfile.message}</p> : null}
+            </div>
+            <div>
+              <label htmlFor="m-corporate-sector" className={label}>Sector <span className="text-brand">*</span></label>
+              <select id="m-corporate-sector" className={field} {...register("corporateSector")} aria-invalid={!!errors.corporateSector} defaultValue="">
+                <option value="" disabled>Select a sector</option>
+                {sectors.map((sector) => <option key={sector}>{sector}</option>)}
+              </select>
+              {errors.corporateSector ? <p className={error}>{errors.corporateSector.message}</p> : null}
+            </div>
+            <div>
+              <label htmlFor="m-rep-name" className={label}>Nominated representative <span className="text-brand">*</span></label>
+              <input id="m-rep-name" className={field} {...register("repName")} aria-invalid={!!errors.repName} />
+              {errors.repName ? <p className={error}>{errors.repName.message}</p> : null}
+            </div>
+            <div>
+              <label htmlFor="m-rep-title" className={label}>Representative's job title <span className="text-brand">*</span></label>
+              <input id="m-rep-title" className={field} {...register("repTitle")} aria-invalid={!!errors.repTitle} />
+              {errors.repTitle ? <p className={error}>{errors.repTitle.message}</p> : null}
+            </div>
+            <div>
+              <label htmlFor="m-rep-email" className={label}>Representative's email <span className="text-brand">*</span></label>
+              <input id="m-rep-email" type="email" className={field} {...register("repEmail")} aria-invalid={!!errors.repEmail} />
+              {errors.repEmail ? <p className={error}>{errors.repEmail.message}</p> : null}
+            </div>
+            <div>
+              <label htmlFor="m-rep-phone" className={label}>Representative's phone <span className="text-brand">*</span></label>
+              <input id="m-rep-phone" type="tel" className={field} {...register("repPhone")} aria-invalid={!!errors.repPhone} />
+              {errors.repPhone ? <p className={error}>{errors.repPhone.message}</p> : null}
+            </div>
+            <div className="sm:col-span-2">
+              <label htmlFor="m-seats" className={label}>The four staff seats <span className="text-brand">*</span></label>
+              <textarea id="m-seats" rows={4} className={field} placeholder="Name and work email for each of the four staff members." {...register("staffSeats")} aria-invalid={!!errors.staffSeats} />
+              {errors.staffSeats ? <p className={error}>{errors.staffSeats.message}</p> : null}
+            </div>
+          </div>
+        </div>
+      )}
 
-      <div className="mt-7 flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-sm text-[11.5px] leading-relaxed text-muted">
-          No account is created and nothing is stored on this website. Submitting prepares an email in your own email
-          application.
+      <div className="mt-8 border-t border-line pt-6">
+        <h3 className={groupTitle}>Documents</h3>
+        <p className="mt-2 text-[13px] leading-relaxed text-muted">
+          This website cannot receive file uploads. The email prepared below includes a checklist: attach the documents
+          to that email before sending.
         </p>
-        <button type="submit" className="btn-navy shrink-0" disabled={isSubmitting}>
+        <ul className="mt-3 space-y-1.5 text-[13px] text-ink/80">
+          {(tier === "individual"
+            ? ["CV (PDF or Word)", "Certificates of data protection training or accreditations, if any"]
+            : ["Company profile", "Board or management resolution permitting the application"]
+          ).map((item) => (
+            <li key={item} className="flex items-start gap-2">
+              <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand" aria-hidden="true" />
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="mt-8 border-t border-line pt-6">
+        <h3 className={groupTitle}>Declarations and consent</h3>
+        <div className="mt-4 space-y-3">
+          <label className="flex cursor-pointer items-start gap-3 text-[13px] leading-relaxed text-muted">
+            <input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0 accent-[#0f609f]" {...register("confirmAccurate")} />
+            <span>I confirm the information provided is accurate. <span className="text-brand">*</span></span>
+          </label>
+          {errors.confirmAccurate ? <p className={error}>{errors.confirmAccurate.message}</p> : null}
+          <label className="flex cursor-pointer items-start gap-3 text-[13px] leading-relaxed text-muted">
+            <input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0 accent-[#0f609f]" {...register("confirmCode")} />
+            <span>
+              I have read and agree to the FDPPUG{" "}
+              <Link to="/about#code" className="text-brand underline decoration-line underline-offset-2 hover:decoration-brand">Code of Conduct</Link>. <span className="text-brand">*</span>
+            </span>
+          </label>
+          {errors.confirmCode ? <p className={error}>{errors.confirmCode.message}</p> : null}
+          <label className="flex cursor-pointer items-start gap-3 text-[13px] leading-relaxed text-muted">
+            <input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0 accent-[#0f609f]" {...register("consentPrivacy")} />
+            <span>
+              I consent to FDPPUG processing my personal data as described in the{" "}
+              <Link to="/privacy" className="text-brand underline decoration-line underline-offset-2 hover:decoration-brand">Privacy Notice</Link>. <span className="text-brand">*</span>
+            </span>
+          </label>
+          {errors.consentPrivacy ? <p className={error}>{errors.consentPrivacy.message}</p> : null}
+          <label className="flex cursor-pointer items-start gap-3 text-[13px] leading-relaxed text-muted">
+            <input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0 accent-[#0f609f]" {...register("consentComms")} />
+            <span>I consent to receive communications from FDPPUG about events, trainings and the quarterly Regulatory Digest.</span>
+          </label>
+        </div>
+      </div>
+
+      <div className="mt-7 flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <p className="max-w-sm text-[11.5px] leading-relaxed text-muted">
+          Nothing is stored on this website. Submitting prepares an email in your own email application.
+        </p>
+        <button type="submit" className="btn-navy shrink-0">
           Prepare application
-          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
     </form>

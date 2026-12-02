@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { ChevronDown, Menu, X, ArrowUpRight } from "lucide-react";
 import { primaryNav } from "@/data/navigation";
@@ -14,15 +14,17 @@ function isActivePath(pathname: string, href: string): boolean {
 function DesktopItem({ item, pathname }: { item: NavItem; pathname: string }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLLIElement>(null);
-  const active = item.children ? item.children.some((c) => isActivePath(pathname, c.href)) : isActivePath(pathname, item.href);
+  const active = item.children
+    ? item.children.some((child) => isActivePath(pathname, child.href)) || isActivePath(pathname, item.href)
+    : isActivePath(pathname, item.href);
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
     };
-    const onClick = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    const onClick = (event: MouseEvent) => {
+      if (ref.current && !ref.current.contains(event.target as Node)) setOpen(false);
     };
     document.addEventListener("keydown", onKey);
     document.addEventListener("mousedown", onClick);
@@ -38,14 +40,14 @@ function DesktopItem({ item, pathname }: { item: NavItem; pathname: string }) {
         <NavLink
           to={item.href}
           className={cn(
-            "nav-link relative py-3 text-[12px] font-medium transition",
-            active ? "text-ink" : "text-ink/65 hover:text-ink"
+            "relative py-3 text-[14px] font-medium transition",
+            active ? "text-brand" : "text-ink/70 hover:text-ink"
           )}
         >
           {item.label}
           <span
             className={cn(
-              "absolute -bottom-px left-0 h-px bg-accent transition-all duration-300",
+              "absolute -bottom-px left-0 h-0.5 bg-brand transition-all duration-300",
               active ? "w-full" : "w-0"
             )}
             aria-hidden="true"
@@ -65,23 +67,23 @@ function DesktopItem({ item, pathname }: { item: NavItem; pathname: string }) {
       <button
         type="button"
         className={cn(
-          "flex items-center gap-1.5 py-3 text-[12px] font-medium transition",
-          active || open ? "text-ink" : "text-ink/65 hover:text-ink"
+          "flex items-center gap-1.5 py-3 text-[14px] font-medium transition",
+          active || open ? "text-brand" : "text-ink/70 hover:text-ink"
         )}
         aria-expanded={open}
         aria-haspopup="true"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => setOpen((value) => !value)}
       >
         {item.label}
-        <ChevronDown className={cn("h-3.5 w-3.5 transition-transform duration-300", open && "rotate-180")} aria-hidden="true" />
+        <ChevronDown className={cn("h-4 w-4 transition-transform duration-300", open && "rotate-180")} aria-hidden="true" />
       </button>
       <div
         className={cn(
-          "absolute left-1/2 top-full z-50 w-[320px] -translate-x-1/2 pt-3 transition duration-200",
+          "absolute left-1/2 top-full z-50 w-[330px] -translate-x-1/2 pt-3 transition duration-200",
           open ? "pointer-events-auto visible translate-y-0 opacity-100" : "pointer-events-none invisible -translate-y-1 opacity-0"
         )}
       >
-        <div className="overflow-hidden rounded-sm border border-line bg-white shadow-xl shadow-navy/5">
+        <div className="overflow-hidden rounded-md border border-line bg-white shadow-xl shadow-ink/10">
           {item.children.map((child) => (
             <Link
               key={child.href}
@@ -89,11 +91,13 @@ function DesktopItem({ item, pathname }: { item: NavItem; pathname: string }) {
               onClick={() => setOpen(false)}
               className="group block border-b border-line/70 px-5 py-4 last:border-0 hover:bg-mist"
             >
-              <span className="flex items-center justify-between text-[13px] font-medium text-ink">
+              <span className="flex items-center justify-between text-[14px] font-medium text-ink">
                 {child.label}
-                <ArrowUpRight className="h-3.5 w-3.5 text-ink/30 transition group-hover:text-accent-deep" aria-hidden="true" />
+                <ArrowUpRight className="h-4 w-4 text-ink/30 transition group-hover:text-brand" aria-hidden="true" />
               </span>
-              {child.description ? <span className="mt-1 block text-xs leading-relaxed text-muted">{child.description}</span> : null}
+              {child.description ? (
+                <span className="mt-1 block text-[12.5px] leading-relaxed text-muted">{child.description}</span>
+              ) : null}
             </Link>
           ))}
         </div>
@@ -112,8 +116,8 @@ export function Header() {
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileOpen(false);
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileOpen(false);
     };
     document.addEventListener("keydown", onKey);
     return () => {
@@ -124,24 +128,24 @@ export function Header() {
 
   return (
     <>
-      <div className="hidden bg-ink text-white/60 md:block">
+      <div className="hidden bg-brand text-white/85 md:block">
         <div className="container-page flex h-9 items-center justify-between text-[12px]">
           <span>{site.tagline}</span>
-          <a href={`mailto:${site.email}`} className="transition hover:text-accent">
+          <a href={`mailto:${site.email}`} className="transition hover:text-white">
             {site.email}
           </a>
         </div>
       </div>
 
-      <header className="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur">
-        <div className="container-page flex h-[72px] items-center justify-between gap-6">
-          <Link to="/" aria-label={`${site.name} — home`} className="flex shrink-0 items-center">
-            <img src="/assets/logo/fdppug-mark.png" alt="" className="h-[38px] w-auto" width="385" height="138" />
+      <header className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur">
+        <div className="container-page flex h-[74px] items-center justify-between gap-6">
+          <Link to="/" aria-label={`${site.name} - home`} className="flex shrink-0 items-center">
+            <img src="/assets/logo/fdppug-mark.png" alt="" className="h-9 w-auto sm:h-10" width="385" height="138" />
             <span className="sr-only">{site.name}</span>
           </Link>
 
           <nav aria-label="Primary" className="hidden lg:block">
-            <ul className="flex items-center gap-7">
+            <ul className="flex items-center gap-8">
               {primaryNav.map((item) => (
                 <DesktopItem key={item.label} item={item} pathname={pathname} />
               ))}
@@ -149,17 +153,17 @@ export function Header() {
           </nav>
 
           <div className="hidden items-center gap-3 lg:flex">
-            <Link to="/membership" className="btn-accent !px-5 !py-2.5">
+            <Link to="/membership" className="btn-navy !px-5 !py-2.5">
               Join the Forum
             </Link>
           </div>
 
           <button
             type="button"
-            className="flex items-center gap-2 text-[12px] font-medium text-ink lg:hidden"
+            onClick={() => setMobileOpen(true)}
+            className="flex items-center gap-2 text-[13px] font-medium text-ink lg:hidden"
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
-            onClick={() => setMobileOpen(true)}
           >
             Menu
             <Menu className="h-5 w-5" aria-hidden="true" />
@@ -170,17 +174,17 @@ export function Header() {
       <div
         id="mobile-navigation"
         className={cn(
-          "fixed inset-0 z-[60] flex flex-col bg-navy text-white transition duration-300 lg:hidden",
+          "fixed inset-0 z-[60] flex flex-col bg-brand text-white transition duration-300 lg:hidden",
           mobileOpen ? "visible opacity-100" : "invisible opacity-0"
         )}
         aria-hidden={!mobileOpen}
       >
-        <div className="flex h-[72px] items-center justify-between border-b border-white/10 px-5">
-          <span className="font-display text-2xl tracking-wide text-white">FDPPUG</span>
+        <div className="flex h-[74px] items-center justify-between border-b border-white/15 px-5">
+          <img src="/assets/logo/fdppug-mark.png" alt={site.name} className="h-9 w-auto brightness-0 invert" width="385" height="138" />
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
-            className="flex items-center gap-2 text-[12px] text-white/70 hover:text-white"
+            className="flex items-center gap-2 text-[13px] text-white/85 hover:text-white"
             aria-label="Close menu"
           >
             Close
@@ -191,15 +195,15 @@ export function Header() {
         <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-5 py-8">
           <ul className="space-y-1">
             {primaryNav.map((item) => (
-              <li key={item.label} className="border-b border-white/10 py-4">
-                <Link to={item.href} className="block font-display text-[30px] leading-tight text-white">
+              <li key={item.label} className="border-b border-white/15 py-4">
+                <Link to={item.href} className="block font-display text-[25px] leading-tight text-white">
                   {item.label}
                 </Link>
                 {item.children ? (
-                  <ul className="mt-3 space-y-2">
+                  <ul className="mt-3 space-y-2.5">
                     {item.children.map((child) => (
                       <li key={child.href}>
-                        <Link to={child.href} className="text-[12px] text-white/55 hover:text-accent">
+                        <Link to={child.href} className="text-[14px] text-white/80 hover:text-white">
                           {child.label}
                         </Link>
                       </li>
@@ -210,11 +214,11 @@ export function Header() {
             ))}
           </ul>
 
-          <div className="mt-10 flex flex-col gap-3">
+          <div className="mt-10 flex flex-col gap-4">
             <Link to="/membership" className="btn-accent w-full">
               Join the Forum
             </Link>
-            <a href={`mailto:${site.email}`} className="text-center text-[12px] text-white/60 hover:text-white">
+            <a href={`mailto:${site.email}`} className="text-center text-[13px] text-white/80 hover:text-white">
               {site.email}
             </a>
           </div>

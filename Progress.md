@@ -1,4 +1,4 @@
-# Progress
+﻿# Progress
 
 ## Status: complete and ready for review
 
@@ -12,6 +12,8 @@
 - [x] Added SEO metadata, JSON-LD, sitemap, robots and SPA fallbacks
 - [x] Verified TypeScript, ESLint and production build
 - [x] Reviewed desktop (1440px) and mobile (390px) layouts
+- [x] Added official partner logos and a continuous marquee partner strip
+- [x] Confirmed TypeScript, ESLint, build and browser rendering after the partner changes
 
 ## Before launch
 

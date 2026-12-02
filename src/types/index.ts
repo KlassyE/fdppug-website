@@ -1,41 +1,43 @@
-export interface NavItem {
+﻿export interface NavItem {
   label: string;
   href: string;
   description?: string;
   children?: NavItem[];
 }
 
-export interface FocusArea {
-  image: string;
-  id: string;
+export interface Objective {
   title: string;
-  description: string;
+  text: string;
 }
 
 export interface Person {
   id: string;
   name: string;
   role: string;
-  group: "leadership" | "founding";
+  group: "steering";
   organisation?: string;
   bio?: string;
   expertise?: string[];
   initials: string;
+  image?: string;
 }
 
 export interface ForumEvent {
   slug: string;
   image: string;
   title: string;
-  format: "Forum" | "Workshop" | "Symposium";
+  format: "Forum" | "Workshop" | "Symposium" | "Summit" | "Dialogue" | "Visit";
   date: string;
+  endDate?: string;
   time: string;
   venue: string;
   address: string;
   summary: string;
   overview: string[];
   audience: string;
-  registrationEmailSubject: string;
+  status: "past" | "upcoming";
+  gallery?: string[];
+  registrationEmailSubject?: string;
 }
 
 export type ResourceCategory =
@@ -58,24 +60,47 @@ export interface Resource {
   external: boolean;
 }
 
+export type NewsCategory = "News Updates" | "Events" | "Advocacy" | "Institutional";
+
 export interface NewsPost {
   slug: string;
   title: string;
-  category: "Membership" | "Events" | "Knowledge" | "Institutional";
+  category: NewsCategory;
   dateLabel: string;
+  isoDate: string;
+  image: string;
+  imageAlt: string;
   excerpt: string;
   body: string[];
   link?: { label: string; href: string };
 }
 
-export interface MembershipCategory {
-  id: string;
-  title: string;
-  description: string;
-  suitedTo: string;
+export interface MembershipTier {
+  id: "individual" | "corporate";
+  name: string;
+  fee: string;
+  period: string;
+  audience: string;
+  includes?: string;
+  requirements: string[];
+}
+
+export interface BenefitRow {
+  benefit: string;
+  individual: string;
+  corporate: string;
 }
 
 export interface Faq {
   question: string;
   answer: string;
+}
+
+export interface GalleryPhoto {
+  id: string;
+  src: string;
+  alt: string;
+  caption: string;
+  event: "Makerere University Dialogue" | "PDPO Courtesy Visit" | "BTA Summit";
+  date: string;
 }

@@ -1,60 +1,66 @@
-import type { NewsPost } from "@/types";
+﻿import type { NewsPost } from "@/types";
 
 export const news: NewsPost[] = [
   {
-    slug: "membership-applications-open",
-    title: "Membership applications open to data protection practitioners",
-    category: "Membership",
-    dateLabel: "Ongoing",
+    slug: "makerere-university-data-protection-dialogue",
+    title: "FDPPUG Takes Part in the Inaugural Makerere University Data Protection Dialogue",
+    category: "News Updates",
+    dateLabel: "1 November 2026",
+    isoDate: "2026-11-01",
+    image: "/assets/gallery/makerere-panel.webp",
+    imageAlt:
+      "Panellists at the inaugural Makerere University Data Protection Dialogue, seated at a table in front of PDPO, Pollicy and FDPPUG banners.",
     excerpt:
-      "The Forum is receiving applications from legal, technical, compliance and academic practitioners working in data protection and privacy.",
+      "FDPPUG partnered with DPO Privacy Centre (East Africa), Pollicy, the Personal Data Protection Office and others for the inaugural Makerere University Data Protection Dialogue.",
     body: [
-      "FDPPUG is open to practitioners who share a commitment to ethical data governance and the development of a strong privacy profession in Uganda.",
-      "The Forum welcomes individual professionals, legal counsel, corporate representatives and academics or students. Applications are reviewed on a rolling basis against professional background, relevant expertise and commitment to the Forum's standards.",
-      "To apply, use the application form on the membership page. It prepares an email in your own email application; no personal data is stored on this website.",
+      "On Thursday, 29 October 2026, DPO Privacy Centre (East Africa) convened the inaugural Makerere University Data Protection Dialogue at Makerere University's School of Law. FDPPUG was a partner at the dialogue, alongside Pollicy, the Personal Data Protection Office (PDPO), the Uganda Law Society (ULS) and the Rule of Law Club of Makerere University.",
+      "FDPPUG Chairperson Ivan Ojakol featured as a panellist in the session \"The Legal & Regulatory Landscape: Compliance Realities, Enforcement Gaps and Students' Rights as Data Subjects,\" where he shared insights from practice and from the perspective of the practitioner community. Other speakers on the panel included Joel Basoga, Head of the Technology, Media and Telecommunications (TMT) Practice at H&G Advocates, and Annex Kemanzi, Programmes Coordinator at Pollicy. The session was moderated by Kityo Martin.",
+      "The dialogue featured keynote addresses from Baker Birikujja, National Director of the Personal Data Protection Office, and Anthony Asiimwe, Vice President of the Uganda Law Society.",
+      "FDPPUG's involvement in the dialogue reflects its objective of advancing awareness, work the Forum believes is best done by engaging the future generation of professionals. The event was attended by students from various universities, practitioners, civil society representatives and academia, among others.",
     ],
-    link: { label: "Membership and applications", href: "/membership" },
+    link: { label: "See photographs from the dialogue", href: "/gallery" },
   },
   {
-    slug: "three-convenings-2026",
-    title: "Three flagship convenings scheduled for 6 May 2026",
-    category: "Events",
-    dateLabel: "6 May 2026",
+    slug: "courtesy-visit-to-pdpo",
+    title: "FDPPUG Pays Courtesy Visit to the Personal Data Protection Office (PDPO)",
+    category: "News Updates",
+    dateLabel: "1 October 2026",
+    isoDate: "2026-10-01",
+    image: "/assets/gallery/pdpo-visit.webp",
+    imageAlt:
+      "The FDPPUG delegation and PDPO staff standing together in front of the blue Personal Data Protection Office wall in Kampala.",
     excerpt:
-      "A forum on emerging technologies, a training workshop for data protection officers and a compliance symposium will convene in Kampala.",
+      "The Forum formally introduced itself to Uganda's data protection regulator and briefed the Office on the work FDPPUG is already undertaking.",
     body: [
-      "The Forum has announced three convenings for 6 May 2026 in Kampala: the Data Privacy and Emerging Technologies Forum at Sheraton Kampala Hotel Gardens, the Data Protection Officers Training Workshop at Hotel Africana, and the Data Protection Compliance Symposium at Kampala Serena Hotel Conference Center.",
-      "Each convening is designed for a distinct practitioner audience, from technologists and privacy lawyers to data protection officers and senior compliance leaders.",
-      "The full programme for each convening is shared with registered participants. Practitioners who wish to attend or contribute should contact the Secretariat.",
+      "On Monday, 28 September 2026, the Forum for Data Protection Practitioners Uganda (FDPPUG) paid a courtesy visit to Uganda's data protection regulator, the Personal Data Protection Office (PDPO), under the National Information Technology Authority - Uganda (NITA-U).",
+      "The purpose of the visit was to formally introduce the Forum to the regulator and to brief the Office on the work FDPPUG is already undertaking in the data protection space. The FDPPUG delegation was led by its Chairperson, Ivan Ojakol, and included Namugera Joel Peter (Vice Chairperson), Frank Ssekamwa (Partnerships & Development), Lutaaya Godfrey and Opio Isaac Peter (Membership Director).",
+      "The PDPO was represented by Mr Baker Birikujja, the National Personal Data Protection Director; Paul Kakeeto, Manager, Public Relations and International Affairs; Anitah Aheebwa, Communications Officer; Arthur Nyanzi, Research and Innovations Officer; and Hannah Kabejja.",
+      "The National Director commended FDPPUG for the initiative to create a community of data protection professionals and encouraged the Forum to remain open to members from other professions. He noted that privacy and data protection cut across sectors and that a genuinely multi-disciplinary community would strengthen the profession in Uganda.",
+      "The meeting marks the beginning of a working relationship between FDPPUG and the regulator, and lays the foundation for future collaboration on awareness, capacity building and policy engagement.",
     ],
-    link: { label: "Events and training", href: "/events" },
+    link: { label: "See photographs from the visit", href: "/gallery" },
   },
   {
-    slug: "public-resource-library",
-    title: "Public resource library in development",
-    category: "Knowledge",
-    dateLabel: "Notice",
+    slug: "big-tech-accountability-summit",
+    title: "FDPPUG Takes Part in the Inaugural Big Tech Accountability (BTA) Summit in Kampala",
+    category: "News Updates",
+    dateLabel: "3 August 2026",
+    isoDate: "2026-08-03",
+    image: "/assets/gallery/bta-stage.webp",
+    imageAlt:
+      "Two speakers seated on stage at the Big Tech Accountability Summit in Kampala, in front of a screen reading 30-31 July 2026.",
     excerpt:
-      "The Forum is compiling a public library of Ugandan data protection legislation, regulatory guidance and practice material.",
+      "FDPPUG members spoke and moderated across several sessions as Adlegal International convened the first Big Tech Accountability Summit in Kampala.",
     body: [
-      "A central part of the Forum's purpose is to make reliable reference material easier to find. The Knowledge Hub currently links to primary sources published by Uganda's legislature, regulator and national ICT authorities.",
-      "The Secretariat is compiling additional practice notes, briefings and training material. Practitioners with material they are authorised to share are invited to write to the Secretariat.",
-      "External resources are published by their respective institutions. The Forum links to them for reference and does not control their content.",
+      "Adlegal International convened the inaugural Big Tech Accountability (BTA) Summit at the Mestil Hotel in Kampala on 30 and 31 July 2026, bringing together competition and data protection stakeholders from across the globe.",
+      "FDPPUG was a partner at the event, and its members actively participated as speakers and moderators across several sessions.",
+      "The Chairperson, Ivan Ojakol, featured as a speaker on the session \"The Role of Data Privacy Lawyers' Associations in Shaping Data Protection Legal Practice and Enforcement in Africa,\" alongside Dr Olumide Babalola, Chairperson of the Data Privacy Lawyers Association of Nigeria (DPLAN). The session was moderated by FDPPUG Treasurer Bigabwa Daisy.",
+      "The Vice Chairperson, Namugera Joel Peter, moderated a panel titled \"Regulatory Overlaps and Turf Wars: When Too Many Agencies Regulate the Same Platform.\" The panel featured Mr Davis Othieno, Manager - Compliance and Investigations at Uganda's Personal Data Protection Office (PDPO); Mr Collins Dimakatso Mashile, Chief Director, Communications and Digital Technologies Department of the Republic of South Africa; and Mr Ifeanyi Okonkwo, a Partner at Stillwaters Law Firm in Nigeria.",
+      "FDPPUG member Raymond Amumpaire featured as a panelist on the session \"Advocacy as an Enforcement Trigger: How Civil Society and Public Interest Litigation can Drive Big Tech Data Protection and Accountability in Africa,\" alongside Dr Faith Amarachi Okpare, Vice Chairperson of the Data Privacy Lawyers Association of Nigeria, and Ms Patricia Ainembabazi, Policy & Advocacy Officer at CIPESA. The session was moderated by Ms Yasmin Ahmed, Director of Programs at the Fem Tech Law Initiative.",
+      "The discussions were thorough and underscored FDPPUG's objectives of advancing privacy awareness and advocacy.",
     ],
-    link: { label: "Visit the Knowledge Hub", href: "/knowledge" },
-  },
-  {
-    slug: "founding-practitioners",
-    title: "A practitioner-led Forum for Uganda",
-    category: "Institutional",
-    dateLabel: "About the Forum",
-    excerpt:
-      "FDPPUG was formed by a collective of Ugandan legal professionals and digital rights advocates committed to a robust data protection landscape.",
-    body: [
-      "The Forum's founding members are a dedicated collective of legal professionals and digital rights advocates, committed to championing a robust and equitable data protection landscape in Uganda through community engagement and policy excellence.",
-      "The Forum is convened by an administrative team of practitioners drawn from private practice, technology law, digital rights advocacy and compliance leadership.",
-      "FDPPUG is a professional forum, not a regulator. It works alongside, and not in place of, the Personal Data Protection Office and the wider institutions of Uganda's data protection regime.",
-    ],
-    link: { label: "Meet our people", href: "/people" },
+    link: { label: "See photographs from the summit", href: "/gallery" },
   },
 ];
+
+export const newsCategories = ["All", "News Updates", "Events", "Advocacy", "Institutional"] as const;

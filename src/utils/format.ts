@@ -1,4 +1,4 @@
-export const EVENT_TIME_ZONE = "Africa/Kampala";
+﻿export const EVENT_TIME_ZONE = "Africa/Kampala";
 
 export function parseEventDate(date: string): Date {
   return new Date(`${date}T09:00:00+03:00`);
@@ -28,7 +28,20 @@ export function formatDateShort(date: string): { day: string; month: string; yea
     timeZone: EVENT_TIME_ZONE,
   }).formatToParts(d);
   const get = (type: string) => parts.find((p) => p.type === type)?.value ?? "";
-  return { day: get("day"), month: get("month").toUpperCase(), year: get("year") };
+  return { day: get("day"), month: get("month"), year: get("year") };
+}
+
+export function formatEventRange(start: string, end?: string): string {
+  if (!end) return formatDateLong(start);
+  const startDate = parseEventDate(start);
+  const endDate = parseEventDate(end);
+  const day = new Intl.DateTimeFormat("en-GB", { day: "numeric", timeZone: EVENT_TIME_ZONE });
+  const month = new Intl.DateTimeFormat("en-GB", { month: "long", timeZone: EVENT_TIME_ZONE });
+  const year = new Intl.DateTimeFormat("en-GB", { year: "numeric", timeZone: EVENT_TIME_ZONE });
+  if (month.format(startDate) === month.format(endDate) && year.format(startDate) === year.format(endDate)) {
+    return `${day.format(startDate)}-${day.format(endDate)} ${month.format(startDate)} ${year.format(startDate)}`;
+  }
+  return `${new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", timeZone: EVENT_TIME_ZONE }).format(startDate)} - ${new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: EVENT_TIME_ZONE }).format(endDate)}`;
 }
 
 export function buildMailto(input: {

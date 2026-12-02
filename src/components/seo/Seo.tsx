@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async";
+﻿import { Helmet } from "react-helmet-async";
 import { site } from "@/data/site";
 
 interface SeoProps {
@@ -43,6 +43,7 @@ export function OrganisationJsonLd() {
     email: site.email,
     address: {
       "@type": "PostalAddress",
+      streetAddress: "7th Floor Rumee Towers, Plot 19 Lumumba Avenue",
       addressLocality: "Kampala",
       addressCountry: "UG",
     },

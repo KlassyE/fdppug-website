@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+﻿import { Link } from "react-router-dom";
 import { ArrowRight, Users, GraduationCap, Scale, Building2 } from "lucide-react";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -33,14 +33,14 @@ export function Community() {
   return (
     <>
       <Seo
-        title="Community — FDPPUG"
-        description="How the FDPPUG professional community works: practitioner networks, mentorship and convenings — with no member-only portal."
+        title="Community - FDPPUG"
+        description="How the FDPPUG professional community works: practitioner networks, mentorship and convenings, without a member-only portal."
         path="/community"
       />
       <PageHero
         eyebrow="Community"
-        title="A professional community, not a members' portal."
-        intro="FDPPUG connects practitioners through convenings, correspondence and shared professional standards. This website deliberately has no private forums, accounts or messaging."
+        title="A professional community, built on practice."
+        intro="FDPPUG connects practitioners through convenings, correspondence and shared professional standards. The Forum does not pretend to offer private forums, accounts or messaging that do not exist."
       />
 
       <section className="bg-paper py-20 md:py-24">
@@ -81,7 +81,7 @@ export function Community() {
               return (
                 <Reveal key={network.title} delay={0.04 * i} className="h-full">
                   <div className="h-full bg-white p-7">
-                    <Icon className="h-5 w-5 text-accent-deep" aria-hidden="true" />
+                    <Icon className="h-5 w-5 text-brand" aria-hidden="true" />
                     <h3 className="mt-5 font-display text-[22px] text-ink">{network.title}</h3>
                     <p className="mt-2 text-[13.5px] leading-relaxed text-muted">{network.text}</p>
                   </div>
@@ -103,7 +103,7 @@ export function Community() {
               </p>
               <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-muted">
                 The Forum arranges mentorship through the Secretariat, matching members who want guidance with
-                practitioners willing to give it. There is no automated matching system — a person reads your note and
+                practitioners willing to give it. There is no automated matching system - a person reads your note and
                 responds.
               </p>
             </div>
@@ -145,7 +145,7 @@ export function Community() {
           </p>
           <div className="flex flex-wrap gap-3">
             <Link to="/events" className="btn-navy">
-              Events & training
+              Events
             </Link>
             <Link to="/membership" className="btn-outline">
               Membership

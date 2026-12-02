@@ -1,13 +1,11 @@
-import { Seo, OrganisationJsonLd } from "@/components/seo/Seo";
-import { Hero } from "@/components/home/Hero";
-import { Intro } from "@/components/home/Intro";
-import { FocusAreas } from "@/components/home/FocusAreas";
-import { EventsPreview } from "@/components/home/EventsPreview";
-import { NewsPreview } from "@/components/home/NewsPreview";
-import { MembershipBand } from "@/components/home/MembershipBand";
-import { KnowledgePreview } from "@/components/home/KnowledgePreview";
-import { PeoplePreview } from "@/components/home/PeoplePreview";
-import { Correspondence } from "@/components/home/Correspondence";
+﻿import { Seo, OrganisationJsonLd } from "@/components/seo/Seo";
+import { HeroSlider } from "@/components/home/HeroSlider";
+import { MissionStrip } from "@/components/home/MissionStrip";
+import { PartnerStrip } from "@/components/home/PartnerStrip";
+import { NewsTeasers } from "@/components/home/NewsTeasers";
+import { PhotoStrip } from "@/components/home/PhotoStrip";
+import { MembershipCards } from "@/components/home/MembershipCards";
+import { CommitteeStrip } from "@/components/home/CommitteeStrip";
 import { site } from "@/data/site";
 
 export function Home() {
@@ -19,15 +17,13 @@ export function Home() {
         path="/"
       />
       <OrganisationJsonLd />
-      <Hero />
-      <Intro />
-      <FocusAreas />
-      <EventsPreview />
-      <NewsPreview />
-      <MembershipBand />
-      <KnowledgePreview />
-      <PeoplePreview />
-      <Correspondence />
+      <HeroSlider />
+      <MissionStrip />
+      <PartnerStrip />
+      <NewsTeasers />
+      <PhotoStrip />
+      <MembershipCards />
+      <CommitteeStrip />
     </>
   );
 }

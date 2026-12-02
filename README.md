@@ -1,4 +1,4 @@
-# FDPPUG — Website Redevelopment
+﻿# FDPPUG â€” Website Redevelopment
 
 A static, frontend-only website for the **Forum for Data Protection Practitioners Uganda (FDPPUG)**.
 
@@ -28,6 +28,7 @@ public/
   assets/
     logo/         Authentic FDPPUG logo and trimmed mark (from fdppug.org)
     brand/        Authentic brand banner and a cropped hero visual
+    partners/     Partner organisation logos (from their official websites)
   favicon.png, apple-touch-icon.png
   robots.txt, sitemap.xml, _redirects (Netlify SPA fallback)
 assets-source/    Original full-resolution assets kept out of the public build
@@ -102,6 +103,7 @@ These items need confirmation by the FDPPUG Secretariat before launch. They are 
 8. **Knowledge Hub documents.** The old Downloads page is empty. The hub links to primary Ugandan sources instead of inventing documents. Contributions are invited.
 9. **Privacy notice.** The notice describes current practice and should be reviewed by the Secretariat with legal advice; it is not a certification of compliance.
 10. **Brand banner.** The existing banner is AI-generated artwork published by FDPPUG (not a photograph). It is used as brand artwork, not presented as event photography. AI-generated event cover images from the old site were not used as authentic photographs.
+11. **Partner logos.** DPLAN, PDPO, Pollicy, Makerere University School of Law and Uganda Law Society use the organisations' own logos, downloaded from their official websites on 2 December 2026. Tech Hive's logo file is still pending client permission, so the strip shows its name as a wordmark. Confirm permission to display each mark, and replace any file the Secretariat supplies.
 
 ## Accessibility and performance
 
@@ -110,3 +112,4 @@ These items need confirmation by the FDPPUG Secretariat before launch. They are 
 - Lazy-loaded route chunks and images; self-hosted fonts; no tracking scripts.
 
 Note: event posters and focus-area images are the originals from fdppug.org (the event posters are AI-generated artwork with imperfect lettering); replace them in `public/assets/events` when real photographs exist.
+

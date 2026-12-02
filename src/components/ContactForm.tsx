@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -63,7 +63,7 @@ export function ContactForm() {
   if (prepared) {
     return (
       <div ref={statusRef} className="scroll-mt-28 border border-line bg-white p-7 sm:p-8">
-        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent text-navy">
+        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent-soft text-brand">
           <Check className="h-5 w-5" aria-hidden="true" />
         </span>
         <h3 className="mt-5 font-display text-2xl text-ink">Your message is ready to send.</h3>
@@ -86,19 +86,19 @@ export function ContactForm() {
   }
 
   const fieldClass =
-    "mt-2 w-full border border-line bg-white px-4 py-3 text-[14.5px] text-ink outline-none transition placeholder:text-muted/50 focus:border-ink/40 focus:ring-2 focus:ring-accent/30";
+    "mt-2 w-full border border-line bg-white px-4 py-3 text-[14.5px] text-ink outline-none transition placeholder:text-muted/50 focus:border-ink/40 focus:ring-2 focus:ring-accent";
   const labelClass = "block text-[12px] text-muted";
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="border border-line bg-white p-6 sm:p-8">
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="c-name" className={labelClass}>Name <span className="text-accent-deep">*</span></label>
+          <label htmlFor="c-name" className={labelClass}>Name <span className="text-brand">*</span></label>
           <input id="c-name" autoComplete="name" className={fieldClass} {...register("name")} aria-invalid={!!errors.name} />
           {errors.name ? <p className="mt-1.5 text-[12px] text-red-700">{errors.name.message}</p> : null}
         </div>
         <div>
-          <label htmlFor="c-email" className={labelClass}>Email <span className="text-accent-deep">*</span></label>
+          <label htmlFor="c-email" className={labelClass}>Email <span className="text-brand">*</span></label>
           <input id="c-email" type="email" autoComplete="email" className={fieldClass} {...register("email")} aria-invalid={!!errors.email} />
           {errors.email ? <p className="mt-1.5 text-[12px] text-red-700">{errors.email.message}</p> : null}
         </div>
@@ -107,7 +107,7 @@ export function ContactForm() {
           <input id="c-org" autoComplete="organization" className={fieldClass} {...register("organisation")} />
         </div>
         <div>
-          <label htmlFor="c-topic" className={labelClass}>Topic <span className="text-accent-deep">*</span></label>
+          <label htmlFor="c-topic" className={labelClass}>Topic <span className="text-brand">*</span></label>
           <select id="c-topic" className={fieldClass} {...register("topic")} aria-invalid={!!errors.topic}>
             <option value="">Select a topic</option>
             <option>General enquiry</option>
@@ -121,7 +121,7 @@ export function ContactForm() {
       </div>
 
       <div className="mt-5">
-        <label htmlFor="c-message" className={labelClass}>Message <span className="text-accent-deep">*</span></label>
+        <label htmlFor="c-message" className={labelClass}>Message <span className="text-brand">*</span></label>
         <textarea id="c-message" rows={5} className={fieldClass} {...register("message")} aria-invalid={!!errors.message} />
         {errors.message ? <p className="mt-1.5 text-[12px] text-red-700">{errors.message.message}</p> : null}
       </div>
