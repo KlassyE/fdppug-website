@@ -19,9 +19,10 @@ export const site = {
   socials: [
     {
       label: "LinkedIn",
-      href: "https://www.linkedin.com/search/results/all/?keywords=Forum%20for%20Data%20Protection%20Practitioners%20Uganda",
+      icon: "linkedin" as const,
+      href: "https://www.linkedin.com/company/forum-for-data-protection-practitioners-uganda/",
     },
-    { label: "X", href: "https://x.com/FDPPUG" },
+    { label: "X", icon: "x" as const, href: "https://x.com/FDPPUG" },
   ],
   copyrightStart: 2025,
 } as const;
@@ -254,4 +255,5 @@ export const faqs: Faq[] = [
       "This website does not collect or store personal data. Information you choose to send by email is handled by the Secretariat for membership administration and Forum communications, consistent with the Data Protection and Privacy Act, Cap. 97 and the Privacy Notice. You may ask for your information to be corrected or removed at any time.",
   },
 ];
+
 

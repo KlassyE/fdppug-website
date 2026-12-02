@@ -99,7 +99,7 @@ These items need confirmation by the FDPPUG Secretariat before launch. They are 
 4. **Event venue addresses.** All three venue addresses are taken from the old event detail pages and should be confirmed with the venues before publication.
 5. **Event dates.** All three convenings are dated 6 May 2026. As of December 2026 they render automatically as **past events**; the site does not misrepresent them as upcoming.
 6. **Membership fees.** No public fee schedule exists, so none is shown. The FAQ explains that fees are confirmed by the Secretariat.
-7. **Social media.** The old site's social icons link to bare platform homepages, not FDPPUG accounts. They are not reproduced. Verified accounts should be added when available.
+7. **Social media.** The verified accounts supplied by the Secretariat are linked from the footer and Contact page: the FDPPUG LinkedIn company page and @FDPPUG on X.
 8. **Knowledge Hub documents.** The old Downloads page is empty. The hub links to primary Ugandan sources instead of inventing documents. Contributions are invited.
 9. **Privacy notice.** The notice describes current practice and should be reviewed by the Secretariat with legal advice; it is not a certification of compliance.
 10. **Brand banner.** The existing banner is AI-generated artwork published by FDPPUG (not a photograph). It is used as brand artwork, not presented as event photography. AI-generated event cover images from the old site were not used as authentic photographs.
@@ -112,4 +112,5 @@ These items need confirmation by the FDPPUG Secretariat before launch. They are 
 - Lazy-loaded route chunks and images; self-hosted fonts; no tracking scripts.
 
 Note: event posters and focus-area images are the originals from fdppug.org (the event posters are AI-generated artwork with imperfect lettering); replace them in `public/assets/events` when real photographs exist.
+
 

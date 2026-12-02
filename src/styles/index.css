@@ -194,3 +194,7 @@
 .hero-gradient-mobile {
   background: linear-gradient(180deg, rgba(9, 61, 101, 0.85) 0%, rgba(11, 74, 123, 0.73) 60%, rgba(15, 96, 159, 0.45) 100%);
 }
+
+.footer-gradient {
+  background: linear-gradient(105deg, #093d65 0%, #0c4d7e 52%, #0f609f 100%);
+}

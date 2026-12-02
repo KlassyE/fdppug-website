@@ -1,14 +1,30 @@
 ﻿import { Link } from "react-router-dom";
-import { ArrowUpRight, Mail, MapPin } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 import { footerNav } from "@/data/navigation";
 import { site } from "@/data/site";
+
+function SocialIcon({ name, className }: { name: "linkedin" | "x"; className?: string }) {
+  if (name === "linkedin") {
+    return (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
+    </svg>
+  );
+}
 
 export function Footer() {
   const year = new Date().getFullYear();
   const range = `${site.copyrightStart}-${year}`;
 
   return (
-    <footer className="bg-brand text-white">
+    <footer className="footer-gradient text-white">
       <div className="container-page pb-10 pt-14 sm:pt-16">
         <div className="grid gap-12 lg:grid-cols-[1.25fr_1.4fr] lg:gap-20">
           <div>
@@ -39,6 +55,22 @@ export function Footer() {
                   {site.email}
                 </a>
               </p>
+            </div>
+
+            <div className="mt-7 flex items-center gap-3">
+              {site.socials.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${site.shortName} on ${social.label}`}
+                  title={social.label}
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 text-white/85 transition hover:border-white hover:bg-white hover:text-brand"
+                >
+                  <SocialIcon name={social.icon} className="h-4 w-4" />
+                </a>
+              ))}
             </div>
           </div>
 
@@ -77,18 +109,6 @@ export function Footer() {
               © {range} {site.name}. All rights reserved.
             </p>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-              {site.socials.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 transition hover:text-white"
-                >
-                  {social.label}
-                  <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-                </a>
-              ))}
               <Link to="/privacy" className="transition hover:text-white">
                 Privacy Notice
               </Link>
