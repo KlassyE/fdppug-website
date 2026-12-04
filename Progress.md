@@ -1,4 +1,4 @@
-﻿# Progress
+# Progress
 
 ## Status: complete and ready for review
 
@@ -15,9 +15,8 @@
 - [x] Added official partner logos and a continuous marquee partner strip
 - [x] Confirmed TypeScript, ESLint, build and browser rendering after the partner changes
 - [x] Added supplied portraits and full profiles for the Steering Committee; rebuilt Our People as a responsive three-column card grid
+- [x] Added production security headers for Netlify and Vercel; verified all routes and header-protected assets
 
 ## Before launch
 
 Confirm the items listed in `README.md` under "Content and brand notes" with the FDPPUG Secretariat, especially logo wording (the supplied logo reads FDPPU), Steering Committee biographies, venue addresses, membership fees, verified social accounts and legal review of the privacy notice.
-
-

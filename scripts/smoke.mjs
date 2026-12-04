@@ -1,4 +1,4 @@
-﻿import { chromium } from "playwright-core";
+import { chromium } from "playwright-core";
 import fs from "node:fs";
 
 const routes = [
@@ -25,6 +25,7 @@ const routes = [
   "/cookies",
   "/this-page-does-not-exist",
 ];
+const baseUrl = process.env.BASE_URL || "http://localhost:5173";
 const outDir = ".qa";
 fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(outDir, { recursive: true });
@@ -40,7 +41,7 @@ async function visit(page, route, viewport, suffix = "") {
   const onError = (err) => errors.push(err.message);
   page.on("console", onConsole);
   page.on("pageerror", onError);
-  await page.goto(`http://localhost:5173${route}`, { waitUntil: "networkidle" });
+  await page.goto(`${baseUrl}${route}`, { waitUntil: "networkidle" });
   await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
   await page.waitForTimeout(600);
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
@@ -61,7 +62,7 @@ const ctx = await browser.newContext({ viewport: desktop });
 const page = await ctx.newPage();
 for (const route of routes) await visit(page, route, desktop);
 for (const [from, to] of [["/team", "/people"], ["/join-the-forum", "/membership"], ["/downloads", "/publications"], ["/groups", "/community"], ["/notifications", "/news"]]) {
-  await page.goto(`http://localhost:5173${from}`, { waitUntil: "networkidle" });
+  await page.goto(`${baseUrl}${from}`, { waitUntil: "networkidle" });
   const path = new URL(page.url()).pathname;
   console.log(`redirect ${from} -> ${path} ${path === to ? "ok" : "MISMATCH"}`);
   if (path !== to) problems.push({ route: from, errors: [`redirected to ${path}`], broken: [], h1: null });

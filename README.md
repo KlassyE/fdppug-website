@@ -1,4 +1,4 @@
-﻿# FDPPUG â€” Website Redevelopment
+# FDPPUG â€” Website Redevelopment
 
 A static, frontend-only website for the **Forum for Data Protection Practitioners Uganda (FDPPUG)**.
 
@@ -89,6 +89,24 @@ The output is a static site. Any static host will work.
 - **Apache/Nginx**: serve `dist/` and configure a fallback to `index.html` for unknown paths.
 - Update `site.url` in `src/data/site.ts` and the absolute URLs in `public/sitemap.xml` / `public/robots.txt` if the production domain changes.
 
+## Security headers
+
+Both `netlify.toml` and `vercel.json` send the same headers on every route:
+
+| Header | Value / purpose |
+| --- | --- |
+| `Content-Security-Policy` | Scripts and connections limited to the site itself; styles allow inline styles for Framer Motion; images `self` and `data:`; fonts `self`; objects disabled; framing denied; forms limited to `self`. |
+| `Strict-Transport-Security` | `max-age=31536000; includeSubDomains`. Only keep this once every subdomain is served over HTTPS. |
+| `X-Frame-Options` | `DENY`, with `frame-ancestors 'none'` in the CSP, preventing clickjacking. |
+| `X-Content-Type-Options` | `nosniff`, preventing MIME-type sniffing. |
+| `Referrer-Policy` | `strict-origin-when-cross-origin`. |
+| `Permissions-Policy` | Disables camera, microphone, geolocation, payment, USB and browsing-topics. |
+| `Cross-Origin-Opener-Policy` | `same-origin`. |
+| `Cross-Origin-Resource-Policy` | `same-origin`. |
+| `X-XSS-Protection` | `0`, disabling the obsolete browser XSS auditor in favour of the CSP. |
+
+If analytics, embedded videos, maps or third-party fonts are added later, update the CSP in both files to allow only those exact origins. `scripts/smoke.mjs` accepts `BASE_URL` so the full route check can be run against a server that sends the production headers.
+
 ## Content and brand notes
 
 These items need confirmation by the FDPPUG Secretariat before launch. They are documented rather than silently invented:
@@ -112,6 +130,3 @@ These items need confirmation by the FDPPUG Secretariat before launch. They are 
 - Lazy-loaded route chunks and images; self-hosted fonts; no tracking scripts.
 
 Note: event posters and focus-area images are the originals from fdppug.org (the event posters are AI-generated artwork with imperfect lettering); replace them in `public/assets/events` when real photographs exist.
-
-
-
