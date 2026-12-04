@@ -94,8 +94,8 @@ The output is a static site. Any static host will work.
 These items need confirmation by the FDPPUG Secretariat before launch. They are documented rather than silently invented:
 
 1. **Logo wording.** The authentic logo supplied on fdppug.org reads **"FDPPU"** while the organisation is named FDPPUG. The asset is used unchanged. Confirm whether the master logo should be updated by the designer.
-2. **Team photographs.** No authentic portraits are published on the current site. Profiles use typographic monograms rather than substitute images.
-3. **Founding member biographies.** The current site lists four founding members with "TBC" biographies. Names are published; bios are marked as being completed.
+2. **Team photographs.** Official portraits are published for Ivan Ojakol, Namugera Joel Peter and Opio Isaac Peter (supplied December 2026). Other profiles use typographic monograms until portraits are supplied.
+3. **Steering Committee biographies.** Full biographies are published for Ivan Ojakol, Namugera Joel Peter, Opio Isaac Peter and Bigabwa Daisy. The profiles for Anita Kenyangi and Frank Ssekamwa are marked as being completed by the Secretariat.
 4. **Event venue addresses.** All three venue addresses are taken from the old event detail pages and should be confirmed with the venues before publication.
 5. **Event dates.** All three convenings are dated 6 May 2026. As of December 2026 they render automatically as **past events**; the site does not misrepresent them as upcoming.
 6. **Membership fees.** No public fee schedule exists, so none is shown. The FAQ explains that fees are confirmed by the Secretariat.
@@ -112,5 +112,6 @@ These items need confirmation by the FDPPUG Secretariat before launch. They are 
 - Lazy-loaded route chunks and images; self-hosted fonts; no tracking scripts.
 
 Note: event posters and focus-area images are the originals from fdppug.org (the event posters are AI-generated artwork with imperfect lettering); replace them in `public/assets/events` when real photographs exist.
+
 
 

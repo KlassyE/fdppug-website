@@ -14,7 +14,10 @@
 - [x] Reviewed desktop (1440px) and mobile (390px) layouts
 - [x] Added official partner logos and a continuous marquee partner strip
 - [x] Confirmed TypeScript, ESLint, build and browser rendering after the partner changes
+- [x] Added supplied portraits and full profiles for the Steering Committee; rebuilt Our People as a responsive three-column card grid
 
 ## Before launch
 
-Confirm the items listed in `README.md` under "Content and brand notes" with the FDPPUG Secretariat, especially logo wording (the supplied logo reads FDPPU), founding-member biographies, venue addresses, membership fees, verified social accounts and legal review of the privacy notice.
+Confirm the items listed in `README.md` under "Content and brand notes" with the FDPPUG Secretariat, especially logo wording (the supplied logo reads FDPPU), Steering Committee biographies, venue addresses, membership fees, verified social accounts and legal review of the privacy notice.
+
+
