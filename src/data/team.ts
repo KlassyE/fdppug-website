@@ -1,4 +1,4 @@
-﻿import type { Person } from "@/types";
+import type { Person } from "@/types";
 
 export const steeringCommittee: Person[] = [
   {
@@ -6,11 +6,11 @@ export const steeringCommittee: Person[] = [
     name: "Ivan Ojakol",
     role: "Chairperson",
     group: "steering",
-    organisation: "Origo Advocates",
+    organisation: "Matrix Advocates",
     initials: "IO",
     image: "/assets/team/ivan-ojakol.webp",
-    bio: "A technology lawyer and counsel at Origo Advocates, Ivan founded the Centre for Digital Trade-Africa. He is pursuing an LLM at Lund University and consults on artificial intelligence and blockchain, while writing for the Monitor.",
-    expertise: ["Technology law", "AI and blockchain", "Digital trade", "Legal writing"],
+    bio: "Ivan is a Partner at Matrix Advocates, where he heads the Technology, Media and Telecommunications department. He advises clients across startups, e-commerce, fintech, ride-hailing, blockchain and artificial intelligence on data protection and privacy, and contributed to the drafting of Uganda's Data Protection and Privacy Act, Cap. 97. A former Practice Head of a top-tier TMT practice, he has trained corporate teams and led Data Protection Impact Assessments, including a GIZ-retained DPIA on the Mutual Recognition Agreement for Engineers in the East African Community. He was recognised as a Rising Star in TMT at the Africa Legal Awards 2020, has trained at Strathmore University and the University of Pretoria, and previously lectured on computational law and intellectual property at the International University of East Africa for five years.",
+    expertise: ["TMT law", "Data protection", "DPIA and training", "AI and blockchain"],
   },
   {
     id: "namugera-joel-peter",
