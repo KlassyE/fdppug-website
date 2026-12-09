@@ -26,12 +26,12 @@ export const steeringCommittee: Person[] = [
   {
     id: "patrick-arthur-mugalula",
     name: "Patrick Arthur Mugalula",
-    role: "Convener",
+    role: "Former Convener",
     group: "steering",
-    organisation: "United Nations Office of Staff Legal Assistance (OSLA)",
+    organisation: "FDPPU",
     initials: "PM",
     image: "/assets/team/patrick-arthur-mugalula.webp",
-    bio: "Patrick is a Legal Officer with the United Nations Office of Staff Legal Assistance (OSLA) in Nairobi, Kenya, with a decade of experience in legal practice, dispute resolution and advisory work. Before joining the United Nations he was a Senior Associate at Katende, Ssempebwa & Co. Advocates, where his practice covered technology and innovation law, employment law, commercial transactions and dispute resolution. He holds an LLB from Uganda Christian University and a Postgraduate Diploma in Legal Practice from the Law Development Centre. His professional interests include international law, technology policy, institutional governance, access to justice and the development of the legal profession in Africa.",
+    bio: "Patrick Arthur Mugalula is a Ugandan lawyer with a decade of experience in legal practice, dispute resolution and advisory work. He previously served as a Senior Associate at Katende, Ssempebwa & Co. Advocates, where his practice encompassed technology and innovation law, data protection, employment law and dispute resolution. He is a former Convener of the Forum for Data Protection Practitioners Uganda (FDPPU), with professional interests in international law, technology regulation and institutional governance.",
     expertise: ["International law", "Dispute resolution", "Technology and innovation law", "Institutional governance"],
   },
   {

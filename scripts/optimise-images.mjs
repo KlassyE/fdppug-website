@@ -24,8 +24,6 @@ const jobs = [
   ["Daisy Bigabwa, Maria Nanyongo (DPO Privacy Centre EA) and Namugera Joel at BTA.jpeg", "bta-daisy-maria-joel", 1800],
   ["Group photo at BTA.jpeg", "bta-group", 1800],
   ["Raymond Amumpaire, member of FDPPUG, Patricia Ainembabazi, Policy and Advocacy Officer at CIPESA  and Yasmin Ahmed, Co-Founder and Director of Programs of Femitech Law Initiative.jpeg", "bta-speakers", 1800],
-  ["KIU annual ALhajji Hassan Basajjabalaba Inter-firm moot competition 1.jpeg", "kiu-moot-judges", 1800],
-  ["KIU annual ALhajji Hassan Basajjabalaba Inter-firm moot competition 2.jpeg", "kiu-moot-panel", 1800],
   ["KIU annual ALhajji Hassan Basajjabalaba Inter-firm moot competition 3.jpeg", "kiu-moot-group", 1800],
   ["KIU annual ALhajji Hassan Basajjabalaba Inter-firm moot competition 4.jpeg", "kiu-moot-panel-wide", 1800],
 ];

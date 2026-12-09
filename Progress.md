@@ -22,6 +22,7 @@
 - [x] Added Frank Ssekamwa's portrait and full biography
 - [x] Replaced Pollicy and Makerere University School of Law with the DPO Privacy Centre, Tecnolegal Advisory Centre and the official Tech Hive Advisory logo
 - [x] Added the KIU annual inter-firm moot competition event and new BTA, Makerere and KIU gallery photographs
+- [x] Trimmed the KIU gallery to the group and panel photographs, refined their captions, and updated Patrick Arthur Mugalula's profile to Former Convener with the revised biography
 
 ## Before launch
 

@@ -127,34 +127,18 @@ export const gallery: GalleryPhoto[] = [
   {
     id: "kiu-moot-group",
     src: "/assets/gallery/kiu-moot-group.webp",
-    alt: "Judges, organisers and participants at the KIU Annual Al Hajji Basajja Balaba Inter-Firm Moot Competition.",
+    alt: "Judges at the KIU Annual Al Hajji Basajja Balaba Inter-Firm Moot Competition, including FDPPUG members.",
     caption:
-      "FDPPUG Vice Chairperson Namugera Joel Peter and member Rodrick Aryamanya participated as judges at the Kampala International University Annual Al Hajji Basajja Balaba Inter-Firm Moot Competition.",
-    event: "KIU Inter-Firm Moot Competition",
-    date: "11 November 2026",
-  },
-  {
-    id: "kiu-moot-judges",
-    src: "/assets/gallery/kiu-moot-judges.webp",
-    alt: "A panel of judges seated at the KIU inter-firm moot competition.",
-    caption: "Judges at the KIU Annual Al Hajji Basajja Balaba Inter-Firm Moot Competition.",
-    event: "KIU Inter-Firm Moot Competition",
-    date: "11 November 2026",
-  },
-  {
-    id: "kiu-moot-panel",
-    src: "/assets/gallery/kiu-moot-panel.webp",
-    alt: "Judges listening to submissions at the KIU inter-firm moot competition.",
-    caption: "A moot session focused on technology, AI and data protection law at the KIU competition.",
+      "The judges at the KIU Inter Firm Moot competition including FDPPUG members pose for a photo.",
     event: "KIU Inter-Firm Moot Competition",
     date: "11 November 2026",
   },
   {
     id: "kiu-moot-panel-wide",
     src: "/assets/gallery/kiu-moot-panel-wide.webp",
-    alt: "Namugera Joel Peter and Rodrick Aryamanya seated on the panel of judges at the KIU Annual Al Hajji Basajja Balaba Inter-Firm Moot Competition.",
+    alt: "Namugera Joel Peter (second from the left) and Rodrick Aryamanya (on the right) seated with two other judges at the KIU Annual Al Hajji Basajja Balaba Inter-Firm Moot Competition.",
     caption:
-      "FDPPUG Vice Chairperson Namugera Joel Peter and member Rodrick Aryamanya on the panel of judges for the KIU Annual Al Hajji Basajja Balaba Inter-Firm Moot Competition.",
+      "FDPPUG Vice Chairperson Namugera Joel Peter (second from the left) and member Rodrick Aryamanya (on the right) on the panel of judges for the KIU Annual Al Hajji Basajja Balaba Inter-Firm Moot Competition.",
     event: "KIU Inter-Firm Moot Competition",
     date: "11 November 2026",
   },

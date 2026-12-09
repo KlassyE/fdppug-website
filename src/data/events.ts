@@ -20,7 +20,7 @@ export const events: ForumEvent[] = [
     ],
     audience: "Law students, legal practitioners and partner organisations.",
     status: "past",
-    gallery: ["kiu-moot-group", "kiu-moot-judges", "kiu-moot-panel", "kiu-moot-panel-wide"],
+    gallery: ["kiu-moot-group", "kiu-moot-panel-wide"],
   },
   {
     slug: "makerere-university-data-protection-dialogue",
