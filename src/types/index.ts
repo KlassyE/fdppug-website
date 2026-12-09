@@ -26,7 +26,7 @@ export interface ForumEvent {
   slug: string;
   image: string;
   title: string;
-  format: "Forum" | "Workshop" | "Symposium" | "Summit" | "Dialogue" | "Visit";
+  format: "Forum" | "Workshop" | "Symposium" | "Summit" | "Dialogue" | "Visit" | "Competition";
   date: string;
   endDate?: string;
   time: string;
@@ -101,6 +101,6 @@ export interface GalleryPhoto {
   src: string;
   alt: string;
   caption: string;
-  event: "Makerere University Dialogue" | "PDPO Courtesy Visit" | "BTA Summit";
+  event: "Makerere University Dialogue" | "PDPO Courtesy Visit" | "BTA Summit" | "KIU Inter-Firm Moot Competition";
   date: string;
 }

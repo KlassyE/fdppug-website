@@ -17,6 +17,17 @@ const jobs = [
   ["Ivan Ojakol.jpeg", "bta-speaker", 1800],
   ["Makerere University Data Protection Dialogue 2.jpeg", "makerere-group", 1800],
   ["Makerere University Data Protection Dialogue.jpeg", "makerere-panel", 1800],
+  ["Makerere University Data Protection Dialogue3.jpeg", "makerere-group-hall", 1800],
+  ["Makerere University Data Protection Dialogue 4.jpeg", "makerere-audience", 1800],
+  ["BTA Summit.jpeg", "bta-summit-panel", 1800],
+  ["Bta summit Namugera Joel.jpeg", "bta-joel-podium", 1800],
+  ["Daisy Bigabwa, Maria Nanyongo (DPO Privacy Centre EA) and Namugera Joel at BTA.jpeg", "bta-daisy-maria-joel", 1800],
+  ["Group photo at BTA.jpeg", "bta-group", 1800],
+  ["Raymond Amumpaire, member of FDPPUG, Patricia Ainembabazi, Policy and Advocacy Officer at CIPESA  and Yasmin Ahmed, Co-Founder and Director of Programs of Femitech Law Initiative.jpeg", "bta-speakers", 1800],
+  ["KIU annual ALhajji Hassan Basajjabalaba Inter-firm moot competition 1.jpeg", "kiu-moot-judges", 1800],
+  ["KIU annual ALhajji Hassan Basajjabalaba Inter-firm moot competition 2.jpeg", "kiu-moot-panel", 1800],
+  ["KIU annual ALhajji Hassan Basajjabalaba Inter-firm moot competition 3.jpeg", "kiu-moot-group", 1800],
+  ["KIU annual ALhajji Hassan Basajjabalaba Inter-firm moot competition 4.jpeg", "kiu-moot-panel-wide", 1800],
 ];
 
 for (const [file, name, width] of jobs) {

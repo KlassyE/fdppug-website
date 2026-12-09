@@ -2,6 +2,27 @@
 
 export const events: ForumEvent[] = [
   {
+    slug: "kiu-annual-inter-firm-moot-competition",
+    image: "/assets/gallery/kiu-moot-group.webp",
+    title: "KIU Annual Al Hajji Basajja Balaba Inter-Firm Moot Competition",
+    format: "Competition",
+    date: "2026-11-11",
+    time: "Full day",
+    venue: "Kampala International University School of Law",
+    address: "Kampala",
+    summary:
+      "FDPPUG partnered with KIU School of Law's Clinical Legal Education Department for the annual inter-firm moot competition, with Namugera Joel Peter and Aryamanya Rodrick serving as judges.",
+    overview: [
+      "On 11 November 2026, the Forum for Data Protection Practitioners Uganda (FDPPUG) participated in the Kampala International University (KIU) Annual Al Hajji Basajja Balaba Inter-Firm Moot Competition as a partner. The event was organised by the KIU School of Law's Clinical Legal Education (CLE) Department, alongside partners including the Uganda Law Society, CEHURD, and the DPO Privacy Centre (East Africa).",
+      "FDPPUG's Vice Chairperson, Namugera Joel Peter, and member Aryamanya Rodrick served as judges for a moot session focused on Technology, AI and Data Protection Law.",
+      "The competition also featured sessions on Animal, Wildlife and Biodiversity Law; Global Health and Medical Law; International Trade and Investment Law; Intellectual Property and Entertainment Law; and Sports, Media and Entertainment Law.",
+      "FDPPUG's participation reflects its commitment to building awareness and knowledge among future legal practitioners, and the organisation remains open to similar engagements.",
+    ],
+    audience: "Law students, legal practitioners and partner organisations.",
+    status: "past",
+    gallery: ["kiu-moot-group", "kiu-moot-judges", "kiu-moot-panel", "kiu-moot-panel-wide"],
+  },
+  {
     slug: "makerere-university-data-protection-dialogue",
     image: "/assets/gallery/makerere-group.webp",
     title: "Inaugural Makerere University Data Protection Dialogue",
@@ -65,4 +86,4 @@ export const events: ForumEvent[] = [
   },
 ];
 
-export const eventFormats = ["All", "Dialogue", "Visit", "Summit"] as const;
+export const eventFormats = ["All", "Dialogue", "Visit", "Summit", "Competition"] as const;
