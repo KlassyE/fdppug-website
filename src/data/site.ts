@@ -190,13 +190,6 @@ export interface Partner {
 }
 
 export const partners: Partner[] = [
-  { name: "Tech Hive", note: "Innovation and technology partner" },
-  {
-    name: "DPLAN",
-    note: "Data Privacy Lawyers Association of Nigeria",
-    logo: "/assets/partners/dplan.png",
-    logoAlt: "Data Privacy Lawyers Association of Nigeria logo",
-  },
   {
     name: "Personal Data Protection Office",
     note: "Regulator",
@@ -204,22 +197,34 @@ export const partners: Partner[] = [
     logoAlt: "Personal Data Protection Office Uganda logo",
   },
   {
-    name: "Pollicy",
-    note: "Digital rights partner",
-    logo: "/assets/partners/pollicy.png",
-    logoAlt: "Pollicy logo",
+    name: "DPO Privacy Centre (East Africa)",
+    note: "Privacy training and research partner",
+    logo: "/assets/partners/dpo-privacy-centre.png",
+    logoAlt: "DPO Privacy Centre East Africa logo",
   },
   {
-    name: "Makerere University School of Law",
-    note: "Academic partner",
-    logo: "/assets/partners/mak-law.png",
-    logoAlt: "Makerere University School of Law logo",
+    name: "DPLAN",
+    note: "Data Privacy Lawyers Association of Nigeria",
+    logo: "/assets/partners/dplan.png",
+    logoAlt: "Data Privacy Lawyers Association of Nigeria logo",
   },
   {
     name: "Uganda Law Society",
     note: "Professional partner",
     logo: "/assets/partners/uls.png",
     logoAlt: "Uganda Law Society logo",
+  },
+  {
+    name: "Tecnolegal Advisory Centre",
+    note: "Legal advisory and data protection partner",
+    logo: "/assets/partners/tecnolegal.png",
+    logoAlt: "Tecnolegal Advisory Centre Uganda logo",
+  },
+  {
+    name: "Tech Hive Advisory",
+    note: "Innovation and technology partner",
+    logo: "/assets/partners/tech-hive.png",
+    logoAlt: "Tech Hive Advisory logo",
   },
 ];
 

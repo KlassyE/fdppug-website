@@ -20,6 +20,7 @@
 - [x] Added Daisy Bigabwa and Anita Kenyangi portraits and full profiles; updated the committee strip and pending-profile treatment
 - [x] Documented the Google Workspace to Namecheap migration runbook, including DNS records and the privacy@ mailbox checklist
 - [x] Added Frank Ssekamwa's portrait and full biography
+- [x] Replaced Pollicy and Makerere University School of Law with the DPO Privacy Centre, Tecnolegal Advisory Centre and the official Tech Hive Advisory logo
 
 ## Before launch
 
