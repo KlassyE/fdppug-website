@@ -28,8 +28,13 @@ function PersonCard({ person }: { person: Person }) {
             className="h-full w-full object-cover object-top transition-transform duration-700 ease-editorial group-hover:scale-[1.02]"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-accent-soft">
-            <span className="font-display text-[56px] leading-none text-brand">{person.initials}</span>
+          <div className="flex h-full w-full flex-col items-center justify-center gap-4 bg-accent-soft px-6 text-center">
+            <span className="flex h-24 w-24 items-center justify-center rounded-full border border-brand/15 bg-white/70 font-display text-[34px] leading-none text-brand">
+              {person.initials}
+            </span>
+            <span className="text-[10.5px] font-medium uppercase tracking-label text-accent-deep">
+              Profile in progress
+            </span>
           </div>
         )}
         <span className="absolute left-4 top-4 bg-white/95 px-3 py-1 text-[10.5px] font-medium uppercase tracking-label text-accent-deep shadow-sm">
@@ -50,7 +55,15 @@ function PersonCard({ person }: { person: Person }) {
           </p>
         ) : (
           <p className="mt-4 text-[13px] leading-relaxed text-muted">
-            A profile for {person.name.split(" ")[0]} is being completed by the Secretariat.
+            The full biography for {person.name} is being finalised by the Secretariat. In the meantime, enquiries can
+            be sent to{" "}
+            <a
+              href={`mailto:${site.email}`}
+              className="text-brand underline decoration-line underline-offset-2 hover:decoration-brand"
+            >
+              {site.email}
+            </a>
+            .
           </p>
         )}
 
@@ -113,11 +126,22 @@ export function People() {
           </Reveal>
 
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
-            {steeringCommittee.map((person, i) => (
-              <Reveal key={person.id} delay={0.04 * i} className="h-full">
-                <PersonCard person={person} />
-              </Reveal>
-            ))}
+            {steeringCommittee.map((person, i) => {
+              const isPending = !person.image && !person.bio;
+              return (
+                <Reveal
+                  key={person.id}
+                  delay={0.04 * i}
+                  className={`h-full ${
+                    isPending
+                      ? "sm:col-span-2 sm:mx-auto sm:w-full sm:max-w-md lg:col-span-1 lg:col-start-2 lg:max-w-none"
+                      : ""
+                  }`}
+                >
+                  <PersonCard person={person} />
+                </Reveal>
+              );
+            })}
           </div>
 
           <p className="mt-10 max-w-2xl text-[12.5px] leading-relaxed text-muted">

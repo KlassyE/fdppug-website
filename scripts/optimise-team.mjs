@@ -10,13 +10,16 @@ const jobs = [
   ["Ojakol Ivan.jpeg", "ivan-ojakol"],
   ["Namugera Joel.jpeg", "joel-namugera"],
   ["Opio Isaac Peter.jpeg", "opio-isaac-peter"],
+  ["Daisy Bigabwa.jpeg", "bigabwa-daisy", { left: 0, top: 350, width: 3648, height: 4560 }],
+  ["Kenyangi Anitah.jpeg", "anita-kenyangi", { left: 0, top: 170, width: 720, height: 900 }],
 ];
 
-for (const [file, name] of jobs) {
+for (const [file, name, crop] of jobs) {
   const input = path.join(src, file);
   const out = path.join(outDir, `${name}.webp`);
-  const info = await sharp(input)
-    .rotate()
+  let image = sharp(input).rotate();
+  if (crop) image = image.extract(crop);
+  const info = await image
     .resize({ width: 800, height: 1000, fit: "cover", position: "top" })
     .webp({ quality: 80, effort: 5 })
     .toFile(out);

@@ -16,7 +16,10 @@
 - [x] Confirmed TypeScript, ESLint, build and browser rendering after the partner changes
 - [x] Added supplied portraits and full profiles for the Steering Committee; rebuilt Our People as a responsive three-column card grid
 - [x] Added production security headers for Netlify and Vercel; verified all routes and header-protected assets
+- [x] Added Patrick Arthur Mugalula (Convener) to the Steering Committee with a background-removed portrait
+- [x] Added Daisy Bigabwa and Anita Kenyangi portraits and full profiles; updated the committee strip and pending-profile treatment
+- [x] Documented the Google Workspace to Namecheap migration runbook, including DNS records and the privacy@ mailbox checklist
 
 ## Before launch
 
-Confirm the items listed in `README.md` under "Content and brand notes" with the FDPPUG Secretariat, especially logo wording (the supplied logo reads FDPPU), Steering Committee biographies, venue addresses, membership fees, verified social accounts and legal review of the privacy notice.
+Confirm the items listed in `README.md` under "Content and brand notes" with the FDPPUG Secretariat, especially logo wording (the supplied logo reads FDPPU), Frank Ssekamwa's biography and portrait, venue addresses, membership fees, verified social accounts and legal review of the privacy notice.

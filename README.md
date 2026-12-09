@@ -41,6 +41,7 @@ src/
   utils/          Formatting and mailto helpers
   styles/         Design tokens and Tailwind layers
 docs/AUDIT.md     Website audit, palette, content and asset inventory
+docs/GOOGLE-WORKSPACE-TO-NAMECHEAP.md  Email and domain migration runbook (operational, not part of the website build)
 ```
 
 ### Editing content
@@ -112,8 +113,8 @@ If analytics, embedded videos, maps or third-party fonts are added later, update
 These items need confirmation by the FDPPUG Secretariat before launch. They are documented rather than silently invented:
 
 1. **Logo wording.** The authentic logo supplied on fdppug.org reads **"FDPPU"** while the organisation is named FDPPUG. The asset is used unchanged. Confirm whether the master logo should be updated by the designer.
-2. **Team photographs.** Official portraits are published for Ivan Ojakol, Namugera Joel Peter and Opio Isaac Peter (supplied December 2026). Other profiles use typographic monograms until portraits are supplied.
-3. **Steering Committee biographies.** Full biographies are published for Ivan Ojakol, Namugera Joel Peter, Opio Isaac Peter and Bigabwa Daisy. The profiles for Anita Kenyangi and Frank Ssekamwa are marked as being completed by the Secretariat.
+2. **Team photographs.** Official portraits are published for Ivan Ojakol, Namugera Joel Peter, Opio Isaac Peter, Patrick Arthur Mugalula, Bigabwa Daisy and Anita Kenyangi (supplied December 2026). Frank Ssekamwa's profile uses a typographic monogram until his portrait is supplied.
+3. **Steering Committee biographies.** Full biographies are published for Ivan Ojakol, Namugera Joel Peter, Patrick Arthur Mugalula, Opio Isaac Peter, Bigabwa Daisy and Anita Kenyangi. Frank Ssekamwa's profile is marked as being completed by the Secretariat.
 4. **Event venue addresses.** All three venue addresses are taken from the old event detail pages and should be confirmed with the venues before publication.
 5. **Event dates.** All three convenings are dated 6 May 2026. As of December 2026 they render automatically as **past events**; the site does not misrepresent them as upcoming.
 6. **Membership fees.** No public fee schedule exists, so none is shown. The FAQ explains that fees are confirmed by the Secretariat.

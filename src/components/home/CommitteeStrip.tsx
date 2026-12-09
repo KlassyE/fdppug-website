@@ -24,9 +24,20 @@ export function CommitteeStrip() {
           {steeringCommittee.map((person, i) => (
             <Reveal key={person.id} delay={0.03 * i} className="h-full">
               <div className="flex h-full items-center gap-4 bg-white p-5">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent-soft font-display text-[15px] text-brand">
-                  {person.initials}
-                </span>
+                {person.image ? (
+                  <img
+                    src={person.image}
+                    alt=""
+                    width="48"
+                    height="48"
+                    loading="lazy"
+                    className="h-12 w-12 shrink-0 rounded-full object-cover object-top"
+                  />
+                ) : (
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent-soft font-display text-[15px] text-brand">
+                    {person.initials}
+                  </span>
+                )}
                 <div>
                   <p className="font-display text-[17px] leading-snug text-ink">{person.name}</p>
                   <p className="mt-0.5 text-[12.5px] text-muted">{person.role}</p>
