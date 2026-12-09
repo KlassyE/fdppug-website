@@ -2,6 +2,25 @@
 
 export const news: NewsPost[] = [
   {
+    slug: "kiu-annual-inter-firm-moot-competition",
+    title: "FDPPUG Takes Part in the KIU Annual Al Hajji Basajja Balaba Inter-Firm Moot Competition",
+    category: "News Updates",
+    dateLabel: "11 November 2026",
+    isoDate: "2026-11-11",
+    image: "/assets/gallery/kiu-moot-group.webp",
+    imageAlt:
+      "Judges at the KIU Annual Al Hajji Basajja Balaba Inter-Firm Moot Competition, including FDPPUG members.",
+    excerpt:
+      "FDPPUG partnered with KIU School of Law's Clinical Legal Education Department for the annual inter-firm moot competition, with Vice Chairperson Namugera Joel Peter and member Rodrick Aryamanya serving as judges.",
+    body: [
+      "On 11 November 2026, the Forum for Data Protection Practitioners Uganda (FDPPUG) participated in the Kampala International University (KIU) Annual Al Hajji Basajja Balaba Inter-Firm Moot Competition as a partner. The event was organised by the KIU School of Law's Clinical Legal Education (CLE) Department, alongside partners including the Uganda Law Society, CEHURD and the DPO Privacy Centre (East Africa).",
+      "FDPPUG's Vice Chairperson, Namugera Joel Peter, and member Rodrick Aryamanya served as judges for a moot session focused on Technology, AI and Data Protection Law.",
+      "The competition also featured sessions on Animal, Wildlife and Biodiversity Law; Global Health and Medical Law; International Trade and Investment Law; Intellectual Property and Entertainment Law; and Sports, Media and Entertainment Law.",
+      "FDPPUG's participation reflects its commitment to building awareness and knowledge among future legal practitioners, and the organisation remains open to similar engagements.",
+    ],
+    link: { label: "View the event and photographs", href: "/events/kiu-annual-inter-firm-moot-competition" },
+  },
+  {
     slug: "makerere-university-data-protection-dialogue",
     title: "FDPPUG Takes Part in the Inaugural Makerere University Data Protection Dialogue",
     category: "News Updates",

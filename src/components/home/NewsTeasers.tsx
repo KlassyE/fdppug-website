@@ -23,7 +23,7 @@ export function NewsTeasers() {
         </div>
 
         <div className="mt-12 grid gap-8 md:grid-cols-3">
-          {news.map((post, i) => (
+          {news.slice(0, 3).map((post, i) => (
             <Reveal key={post.slug} delay={0.05 * i} className="h-full">
               <article className="group flex h-full flex-col">
                 <Link to={`/news/${post.slug}`} className="block overflow-hidden">
