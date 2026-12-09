@@ -72,6 +72,10 @@ export const steeringCommittee: Person[] = [
     name: "Frank Ssekamwa",
     role: "Partnerships & Development",
     group: "steering",
+    organisation: "African Centre for Digital Justice (ADIJUST)",
     initials: "FS",
+    image: "/assets/team/frank-ssekamwa.webp",
+    bio: "Frank is a Ugandan lawyer, digital rights advocate and researcher working at the intersection of law, technology, data protection, artificial intelligence, digital health and emerging technologies. He is the Founder and Executive Director of the African Centre for Digital Justice (ADIJUST), a youth-led organisation advancing digital justice in Africa through research, advocacy, strategic litigation, capacity building and innovation across health, SRHR and sustainable development. He is also a Doctor of Laws (LLD) Research Fellow at Makerere University, researching the governance of artificial intelligence in the health sector, and holds an LLM focused on the governance of digital tools and human rights. Frank has undertaken public-interest litigation including Ssekamwa Frank & Others v Google LLC, a landmark decision on Big Tech accountability and data protection in Uganda. He leads the Data Justice Champions Campaign, an ADIJUST initiative implemented with the University of Warwick and the Personal Data Protection Office, supported by the Wellcome Trust. His work also takes data protection and digital rights awareness to grassroots communities such as Katanga. He is CVO of OneTechConnect (OTC).",
+    expertise: ["Digital rights", "AI governance", "Public-interest litigation", "Digital health"],
   },
 ];

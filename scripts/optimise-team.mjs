@@ -12,6 +12,7 @@ const jobs = [
   ["Opio Isaac Peter.jpeg", "opio-isaac-peter"],
   ["Daisy Bigabwa.jpeg", "bigabwa-daisy", { left: 0, top: 350, width: 3648, height: 4560 }],
   ["Kenyangi Anitah.jpeg", "anita-kenyangi", { left: 0, top: 170, width: 720, height: 900 }],
+  ["Frank.jpg", "frank-ssekamwa"],
 ];
 
 for (const [file, name, crop] of jobs) {

@@ -19,7 +19,8 @@
 - [x] Added Patrick Arthur Mugalula (Convener) to the Steering Committee with a background-removed portrait
 - [x] Added Daisy Bigabwa and Anita Kenyangi portraits and full profiles; updated the committee strip and pending-profile treatment
 - [x] Documented the Google Workspace to Namecheap migration runbook, including DNS records and the privacy@ mailbox checklist
+- [x] Added Frank Ssekamwa's portrait and full biography
 
 ## Before launch
 
-Confirm the items listed in `README.md` under "Content and brand notes" with the FDPPUG Secretariat, especially logo wording (the supplied logo reads FDPPU), Frank Ssekamwa's biography and portrait, venue addresses, membership fees, verified social accounts and legal review of the privacy notice.
+Confirm the items listed in `README.md` under "Content and brand notes" with the FDPPUG Secretariat, especially logo wording (the supplied logo reads FDPPU), venue addresses, membership fees, verified social accounts and legal review of the privacy notice.
