@@ -79,7 +79,7 @@ Typography: **IBM Plex Sans** everywhere, headings and body, labels and menus in
 
 ## Forms without a backend
 
-The membership and contact forms validate input with Zod, then compose a `mailto:` email in the visitor's own email application. The website stores nothing and shows a confirmation panel with "open again" and "copy" fallbacks. This is deliberate: it is a real, working pathway that does not pretend to save submissions to a server.
+The contact form validates input with Zod, then composes a `mailto:` email in the visitor's own email application. The membership form does the same, but copies the full application to the clipboard and opens a short email, because the complete application exceeds common `mailto:` URL limits. The website stores nothing and offers manual copy and "open again" fallbacks. This is deliberate: it is a real, working pathway that does not pretend to save submissions to a server.
 
 ## Deployment
 

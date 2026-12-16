@@ -5,6 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { ArrowRight, Check, Copy, Mail } from "lucide-react";
 import { site } from "@/data/site";
+import { buildMailto } from "@/utils/format";
 
 const sectors = [
   "Legal",
@@ -21,6 +22,19 @@ const sectors = [
 const experienceOptions = ["Under 2 years", "2-5 years", "5-10 years", "10+ years"];
 
 const wordCount = (value: string) => value.trim().split(/\s+/).filter(Boolean).length;
+
+const emailIntro =
+  "Hello FDPPUG Secretariat,\n\nPlease find my membership application below. I have attached the required documents.\n\n";
+
+async function writeClipboard(text: string): Promise<boolean> {
+  try {
+    if (!navigator.clipboard?.writeText) return false;
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 const schema = z
   .object({
@@ -141,6 +155,7 @@ interface MembershipFormProps {
 export function MembershipForm({ defaultTier = "individual" }: MembershipFormProps) {
   const [prepared, setPrepared] = useState<{ subject: string; body: string } | null>(null);
   const [copied, setCopied] = useState(false);
+  const [copyFailed, setCopyFailed] = useState(false);
   const statusRef = useRef<HTMLDivElement>(null);
 
   const {
@@ -165,18 +180,19 @@ export function MembershipForm({ defaultTier = "individual" }: MembershipFormPro
     const body = buildBody(values);
     setPrepared({ subject, body });
     setCopied(false);
-    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setCopyFailed(false);
+    void writeClipboard(body).then((ok) => {
+      setCopied(ok);
+      setCopyFailed(!ok);
+    });
+    window.location.href = buildMailto({ to: site.email, subject, body: emailIntro });
   };
 
   const copy = async () => {
     if (!prepared) return;
-    try {
-      await navigator.clipboard.writeText(`To: ${site.email}\nSubject: ${prepared.subject}\n\n${prepared.body}`);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2500);
-    } catch {
-      setCopied(false);
-    }
+    const ok = await writeClipboard(prepared.body);
+    setCopied(ok);
+    setCopyFailed(!ok);
   };
 
   const field =
@@ -191,30 +207,56 @@ export function MembershipForm({ defaultTier = "individual" }: MembershipFormPro
         <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent-soft text-brand">
           <Check className="h-5 w-5" aria-hidden="true" />
         </span>
-        <h3 className="mt-5 font-display text-[26px] text-ink">Your application email is ready.</h3>
+        <h3 className="mt-5 font-display text-[26px] text-ink">Your application is ready to send.</h3>
         <p className="mt-3 max-w-xl text-[14.5px] leading-relaxed text-muted">
-          Your email application should have opened, addressed to <strong className="font-semibold text-ink">{site.email}</strong>.
-          Attach the documents listed in the email, review it, and press send. Once sent, the Membership Director will
-          review your application and the Secretariat will respond within five business days.
+          A short email to <strong className="font-semibold text-ink">{site.email}</strong> has been prepared. Paste
+          your application into the message body, attach the documents listed in the application, review the email and
+          press send. Nothing is stored on this website.
         </p>
+        {copyFailed ? (
+          <p className="mt-3 text-[13px] leading-relaxed text-red-700">
+            Your browser did not allow automatic copying. Open the application text below and copy it manually.
+          </p>
+        ) : (
+          <p className="mt-3 text-[13px] leading-relaxed text-muted">
+            {copied
+              ? "The full application has been copied to your clipboard."
+              : "Copying the full application to your clipboard..."}
+          </p>
+        )}
         <div className="mt-5 rounded-sm bg-mist p-4 text-[13px] leading-relaxed text-muted">
           <p className="font-medium text-ink">Next steps</p>
           <ol className="mt-2 list-decimal space-y-1 pl-5">
-            <li>You receive an email confirming receipt of your application.</li>
+            <li>Paste the application into the email and attach your documents.</li>
+            <li>Send the email. The Membership Director reviews applications within five business days.</li>
             <li>Once approved, you receive payment instructions for the annual fee.</li>
             <li>On receipt of payment, your membership certificate is issued and you are added to the member channel.</li>
           </ol>
         </div>
         <div className="mt-5 flex flex-wrap gap-3">
-          <a href={`mailto:${site.email}?subject=${encodeURIComponent(prepared.subject)}&body=${encodeURIComponent(prepared.body)}`} className="btn-navy">
+          <a
+            href={buildMailto({ to: site.email, subject: prepared.subject, body: emailIntro })}
+            className="btn-navy"
+          >
             <Mail className="h-4 w-4" aria-hidden="true" />
             Open the email again
           </a>
           <button type="button" onClick={copy} className="btn-outline">
             {copied ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
-            {copied ? "Copied" : "Copy the application"}
+            {copied ? "Application copied" : "Copy the application"}
           </button>
         </div>
+        <details className="mt-5 border border-line bg-white p-4">
+          <summary className="cursor-pointer text-[13px] font-medium text-ink">View the application text</summary>
+          <textarea
+            readOnly
+            value={prepared.body}
+            rows={10}
+            aria-label="Membership application text"
+            className="mt-3 w-full resize-y border border-line bg-mist p-3 text-[12.5px] leading-relaxed text-ink"
+            onFocus={(event) => event.currentTarget.select()}
+          />
+        </details>
       </div>
     );
   }
@@ -427,10 +469,11 @@ export function MembershipForm({ defaultTier = "individual" }: MembershipFormPro
 
       <div className="mt-7 flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-sm text-[11.5px] leading-relaxed text-muted">
-          Nothing is stored on this website. Submitting prepares an email in your own email application.
+          Nothing is stored on this website. Submitting copies your application and opens a short email in your own
+          email application. Paste it into the message and attach your documents.
         </p>
         <button type="submit" className="btn-navy shrink-0">
-          Prepare application
+          Prepare application email
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>

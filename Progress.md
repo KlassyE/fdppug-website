@@ -24,6 +24,7 @@
 - [x] Added the KIU annual inter-firm moot competition event and new BTA, Makerere and KIU gallery photographs
 - [x] Trimmed the KIU gallery to the group and panel photographs, refined their captions, and updated Patrick Arthur Mugalula's profile to Former Convener with the revised biography
 - [x] Added the KIU moot competition news update, linked it to the event and gallery, and refreshed the sitemap's event and news entries
+- [x] Reworked the membership application handoff to copy the full application and open a short email, avoiding `mailto:` link truncation
 
 ## Before launch
 
